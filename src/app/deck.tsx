@@ -284,14 +284,6 @@ const baseSlides: Slide[] = [
     note: "- Sometimes a problem itches us as experts only because we can see the flaw. Not because it changes anything for the user.\n- So here is an uncomfortable question: are we solving the user’s problem, or feeding our professional ego (harga diri profesi)?\n- Honestly, we both get caught by this often.",
   },
   {
-    id: "worth-solving",
-    title: "Not every problem is worth solving.",
-    kind: "canvas",
-    speaker: "Ryo",
-    chapter: "The debate",
-    note: "- Careful: this does not mean “users don’t care, so quality doesn’t matter”.\n- Quality has many sides. Choosing the trade-off (pilihan untung-rugi) needs judgment (penilaian).\n- What the user can’t see may still matter. Slow on a cheap phone hurts retention (pengguna bertahan). Also accessibility (aksesibilitas), security, and trust.\n- So weigh: the evidence, the context, how bad it is, and the cost to fix it.",
-  },
-  {
     id: "expertise-tool",
     title: "Expertise is not the goal. It's a tool.",
     kind: "canvas",
@@ -746,37 +738,6 @@ function ReviewNote({
       </p>
       <p className={`${compact ? "mt-[0.4cqw] text-[1.2cqw]" : "mt-[0.6cqw] text-[1.3cqw]"} leading-[1.35]`}>{children}</p>
     </div>
-  )
-}
-
-/** "Not every problem is worth solving": what users notice × how much it matters. */
-function Triage() {
-  const quadrants: { title: string; hint: string; notes: string[]; tone: string; x: number; y: number }[] = [
-    { title: "Fix now", hint: "they notice · it matters", notes: ["Can’t find how to add an expense", "Balance is wrong"], tone: "#FFD9D9", x: 50, y: 8.4 },
-    { title: "Fix anyway", hint: "they don’t notice · it matters", notes: ["Slow on low-end phones", "Accessibility barriers", "Security & privacy"], tone: "#FFE9B8", x: 72, y: 8.4 },
-    { title: "Fix when cheap", hint: "they notice · it barely matters", notes: ["Odd spacing", "Generic gradients"], tone: "#DCEBFF", x: 50, y: 25.4 },
-    { title: "Leave it", hint: "they don’t notice · it barely matters", notes: ["2px redlines", "Micro-optimizations"], tone: "#E6F4EA", x: 72, y: 25.4 },
-  ]
-  return (
-    <>
-      {quadrants.map((quadrant) => (
-        <div
-          key={quadrant.title}
-          className="absolute rounded-[0.6cqw] border-[0.08cqw] border-[#D9D9D9] bg-white p-[1.1cqw] font-sans"
-          style={{ left: cq(quadrant.x), top: cq(quadrant.y), width: cq(20.6), height: cq(15.6) }}
-        >
-          <p className="text-[1.35cqw] font-semibold">{quadrant.title}</p>
-          <p className="text-[0.85cqw] text-[#8A8A8A]">{quadrant.hint}</p>
-          <div className="mt-[0.9cqw] flex flex-wrap gap-[0.6cqw]">
-            {quadrant.notes.map((note) => (
-              <span key={note} className="rounded-[0.25cqw] px-[0.7cqw] py-[0.55cqw] text-[0.95cqw] leading-[1.25] shadow-[0_0.1cqw_0.3cqw_rgba(0,0,0,0.12)]" style={{ background: quadrant.tone }}>
-                {note}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </>
   )
 }
 
@@ -1785,24 +1746,6 @@ function SlideContent({
           </Frame>
           <Cursor x={62} y={24.4} name="Ryo" color={C.ryo} chat="guilty" />
           <Cursor x={70.4} y={26.2} name="Esa" color={C.esa} chat="same" />
-        </Canvas>
-      )
-
-    case "worth-solving":
-      return (
-        <Canvas page="The debate" zoom={false}>
-          <At x={6} y={5.4} w={40}>
-            <Display size={4.4} className="leading-[1.02]">
-              Not every problem is worth solving.
-            </Display>
-            <Text size={1.6} className="mt-[1.4cqw] text-[#6B6B6B]">
-              But not noticed ≠ no impact.
-            </Text>
-            <Text size={1.15} className="mt-[3cqw] text-[#6B6B6B]">
-              Weigh the evidence, the context, how bad it is, and what it costs to fix.
-            </Text>
-          </At>
-          <Triage />
         </Canvas>
       )
 
