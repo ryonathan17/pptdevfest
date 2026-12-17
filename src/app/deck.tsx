@@ -125,7 +125,7 @@ const baseSlides: Slide[] = [
     id: "then-ai",
     title: "Then AI happened.",
     kind: "canvas",
-    speaker: "Esa",
+    speaker: "Ryo",
     chapter: "Opening",
     note: "- Before: a straight line. Designer makes it, hands it to the engineer, done.\n- Now, with AI, both of us can touch design and code. The line starts to cross.\n- Our roles overlap. So what now?",
   },
