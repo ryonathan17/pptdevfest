@@ -192,7 +192,7 @@ const baseSlides: Slide[] = [
     kind: "editor",
     speaker: "Esa",
     chapter: "Engineer POV",
-    note: "- Before, when I needed design, I was blocked waiting for a designer. Now? Just prompt.\n- [read the prompt on screen out loud: it gets more and more silly, AI still says “done”]\n- AI gives me access to design: UI exploration, fast prototypes. But not design judgment (penilaian desain).\n- That is why the last line says: designers are still needed.",
+    note: "- Before, when I needed design, I was blocked waiting for a designer. Now? Just prompt.\n- [read the two prompts out loud: the second one is silly, AI still says “done”]\n- AI gives me access to design: UI exploration, fast prototypes. But not design judgment (penilaian desain).\n- That is why the last line says: designers are still needed.",
   },
   {
     id: "i-have-something",
@@ -1415,20 +1415,16 @@ function SlideContent({
           status={{ mode: "NORMAL", branch: "main", file: "engineer-pov.md", right: ["markdown", "1:1"] }}
           focus="split"
           split={
-            <div className="font-mono text-[1.3cqw] leading-[1.65]">
+            <div className="font-mono text-[1.85cqw] leading-[1.7]">
               <p><NvPrompt cwd="~/esa">agent "make me a dashboard UI"</NvPrompt></p>
               <p style={{ color: NV.green }}>✓ Dashboard.tsx created</p>
-              <p><NvPrompt cwd="~/esa">agent "make it look like a designer made it"</NvPrompt></p>
-              <p style={{ color: NV.green }}>✓ added gradients</p>
-              <p><NvPrompt cwd="~/esa">agent "a good designer"</NvPrompt></p>
-              <p style={{ color: NV.green }}>✓ added more gradients ✨</p>
               <p><NvPrompt cwd="~/esa">agent "clean. modern. minimal. but make it pop"</NvPrompt></p>
               <p style={{ color: NV.green }}>✓ done. it pops, minimally 🎉</p>
               <p style={{ color: NV.yellow }}>⚠ peer designer@"*" is still required</p>
             </div>
           }
-          splitStatus={{ mode: "TERMINAL", file: "term://~/esa//zsh", right: ["zsh", "9:1"] }}
-          splitHeight={26}
+          splitStatus={{ mode: "TERMINAL", file: "term://~/esa//zsh", right: ["zsh", "5:1"] }}
+          splitHeight={23}
           cmdline={<span className="font-semibold">-- TERMINAL --</span>}
         >
           <div className="pt-[1.2cqw]">
