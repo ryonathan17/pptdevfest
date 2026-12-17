@@ -211,37 +211,12 @@ const baseSlides: Slide[] = [
     note: "- I can generate design myself, but honestly I can’t tell if it is good.\n- Being able to make is not the same as understanding.\n- So my wall is the same as Ryo’s, just in a different field. It is not about who matters more.",
   },
   {
-    id: "experiment",
-    title: "So we tried something.",
-    kind: "split",
-    speaker: "Esa",
-    chapter: "The experiment",
-    note: "- So we ran an experiment. Same brief: a finance app for couples. One shared balance, one shared savings goal.\n- We kept it simple on purpose, so the difference is how we work, not how complex the app is.\n- We start from the same point: an empty frame, an empty file.",
-  },
-  {
-    id: "experiment-note",
-    title: "Well, this is not how we do it.",
-    kind: "split",
-    speaker: "Esa",
-    chapter: "The experiment",
-    build: true,
-    note: "- [click, point at the empty frame and file]\n- “Well, this is not how we do it.”\n- Honestly, in real life we don’t start from empty. We start from a prompt and a few references.",
-  },
-  {
-    id: "references",
-    title: "We start from a prompt.",
-    kind: "canvas",
-    speaker: "Ryo",
-    chapter: "The experiment",
-    note: "- Now we both start from a prompt, not an empty canvas.\n- Results are much better with references. Give a screen, a color palette, or a flow we like, instead of explaining with words.\n- Austin Kleon, Steal Like an Artist (2012): all creative work is built on earlier work. Not copying. Study it, give credit, remix it.\n- Same with AI: we add the references, but we still choose.",
-  },
-  {
     id: "outputs",
     title: "The outputs",
     kind: "split",
     speaker: "Ryo",
     chapter: "The experiment",
-    note: "- These are our real results, side by side.\n- [don’t score them or say which is better]\n- The quote on screen is where our talk name comes from: Karpathy introduced “vibe coding” on X, 2 Feb 2025.\n- We tried the same idea from two sides.",
+    note: "- So we ran an experiment. Same brief: a finance app for couples, one shared balance, one shared savings goal.\n- These are our real results, side by side.\n- [don’t score them or say which is better]\n- The quote on screen is where our talk name comes from: Karpathy introduced “vibe coding” on X, 2 Feb 2025.\n- We tried the same idea from two sides.",
   },
   {
     id: "both-hit-a-wall",
@@ -813,11 +788,6 @@ const LOGOS = import.meta.glob("/src/imports/logos/*.{svg,webp,png,jpg}", {
   import: "default",
 }) as Record<string, string>
 const PEOPLE = import.meta.glob("/src/imports/people/*.{jpg,jpeg,webp,png}", {
-  eager: true,
-  query: "?url",
-  import: "default",
-}) as Record<string, string>
-const REFS = import.meta.glob("/src/imports/refs/*.{jpg,jpeg,webp,png}", {
   eager: true,
   query: "?url",
   import: "default",
@@ -1522,113 +1492,6 @@ function SlideContent({
           </div>
         </Nvim>
       )
-
-    case "experiment":
-    case "experiment-note":
-      return (
-        <>
-          <Canvas page="Experiment · Ryo" zoom={false} style={{ right: "50%" }}>
-            <Frame name="Money app for two · Home" x={19} y={6} w={12} h={24.6} selected size="393 × 852">
-              <div className="flex h-full items-center justify-center px-[1cqw] text-center font-sans text-[1cqw] text-[#B5B5B5]">
-                No finished design
-              </div>
-            </Frame>
-          </Canvas>
-          <Nvim
-            title="esa@macbook: ~/duet — nvim"
-            buffers={["[No Name]"]}
-            status={{ mode: "INSERT", branch: "main", file: "[No Name]", right: ["Esa", "3:1"] }}
-            cmdline={<span className="font-semibold">-- INSERT --</span>}
-            style={{ left: "50%" }}
-          >
-            <div className="pt-[1.4cqw]">
-              <NvimBuffer
-                size={1.5}
-                current={3}
-                lines={["// brief: a money app for couples", "// one shared balance → one shared goal", ""]}
-              />
-            </div>
-          </Nvim>
-          <Across y={38.5} size={6} sub="Same brief: a money app for couples. Same empty start.">
-            So we tried
-            <br />
-            something.
-          </Across>
-          {slides[index].id === "experiment-note" && (
-            <FloatingNote preview={preview} centered>
-              Well, this is not
-              <br />
-              how we do it.
-            </FloatingNote>
-          )}
-        </>
-      )
-
-    case "references": {
-      const cover = asset(REFS, "steal-like-an-artist")
-      const thumbs: [string, string[]][] = [
-        ["ref-home.png", ["#111827", "#E5E7EB", "#E5E7EB"]],
-        ["ref-budget.png", ["#2563EB", "#DBEAFE", "#E5E7EB"]],
-        ["palette.png", ["#EA580C", "#059669", "#7C3AED"]],
-      ]
-      return (
-        <Canvas page="The experiment" zoom={false}>
-          <Frame name="Prompt" x={6} y={8} w={54} h={41}>
-            <At x={4} y={3.4} w={46}>
-              <p className="font-sans text-[1.1cqw] text-[#0D99FF]">Now</p>
-              <Display size={4.8} className="mt-[0.5cqw] leading-[1.02]">
-                We start from
-                <br />a prompt.
-              </Display>
-              <div className="mt-[1.4cqw] border-l-[0.3cqw] border-[#141414] pl-[1.4cqw]">
-                <Text size={2.1}>It gets better with references.</Text>
-              </div>
-            </At>
-            <At x={4} y={21.4} w={46}>
-              <div className="rounded-[0.9cqw] border-[0.08cqw] border-[#DADADA] bg-white p-[1.2cqw] font-sans shadow-[0_0.3cqw_1.2cqw_rgba(0,0,0,0.06)]">
-                <div className="flex gap-[0.8cqw]">
-                  {thumbs.map(([name, colors]) => (
-                    <span key={name} className="w-[6.4cqw]">
-                      <span className="flex h-[4.4cqw] flex-col gap-[0.35cqw] rounded-[0.5cqw] border-[0.06cqw] border-[#E5E7EB] bg-[#F6F7F9] p-[0.6cqw]">
-                        <span className="h-[0.7cqw] w-[70%] rounded-[0.15cqw]" style={{ background: colors[0] }} />
-                        <span className="h-[0.45cqw] w-full rounded-[0.15cqw]" style={{ background: colors[1] }} />
-                        <span className="h-[0.45cqw] w-[85%] rounded-[0.15cqw]" style={{ background: colors[2] }} />
-                      </span>
-                      <span className="mt-[0.3cqw] block truncate text-[0.68cqw] text-[#6B6B6B]">{name}</span>
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-[0.9cqw] text-[1.25cqw] leading-[1.4] text-[#141414]">
-                  Make a money app for couples: one shared balance, one shared goal. Use these as references.
-                </p>
-                <div className="mt-[0.9cqw] flex items-center justify-between">
-                  <span className="rounded-full border-[0.08cqw] border-[#DADADA] px-[0.8cqw] py-[0.3cqw] text-[0.8cqw] text-[#6B6B6B]">+ Add reference</span>
-                  <span className="flex size-[2.2cqw] items-center justify-center rounded-full bg-[#141414] text-white">
-                    <svg viewBox="0 0 24 24" className="size-[1.1cqw]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M12 19V5m-6 6 6-6 6 6" />
-                    </svg>
-                  </span>
-                </div>
-              </div>
-            </At>
-          </Frame>
-          {cover && (
-            <img
-              src={cover}
-              alt="Cover of Steal Like an Artist by Austin Kleon"
-              className="absolute rotate-[-2deg] rounded-[0.3cqw] object-cover shadow-[0_0.8cqw_2cqw_rgba(0,0,0,0.28)]"
-              style={{ left: cq(67), top: cq(7.4), width: cq(19), height: cq(19 * (685 / 720)) }}
-            />
-          )}
-          <At x={64} y={28.6} w={30}>
-            <Quote size={1.6} by="Austin Kleon" source="Steal Like an Artist (2012)">
-              All creative work builds on what came before. Nothing is completely original.
-            </Quote>
-          </At>
-          <Cursor x={33.4} y={27.2} name="Ryo" color={C.ryo} chat="Show it. Don’t just describe it." />
-        </Canvas>
-      )
-    }
 
     case "outputs": {
       // Both real outputs, cut out of their backgrounds and shown at the same height, big enough
