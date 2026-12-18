@@ -236,14 +236,6 @@ const baseSlides: Slide[] = [
     note: "- AI closed our knowledge gap. Both of us built a real product.\n- Funny thing: errors were not the wall. I just copy-paste the terminal error to the agent and it is fixed.\n- The real wall is judgment (penilaian). I am not sure the fix is correct, safe, and strong enough to scale (dipakai banyak orang). Esa is not sure which design is right.\n- Same wall.",
   },
   {
-    id: "ai-slop",
-    title: "AI slop.",
-    kind: "canvas",
-    speaker: "Ryo",
-    chapter: "The experiment",
-    note: "- OK, the app is done and Esa is ready to release.\n- Have you heard “AI slop”? [ask the audience]\n- Merriam-Webster chose “slop” as Word of the Year 2025: low-quality digital content made in bulk with AI (sampah buatan AI). It can be design, code, or writing.\n- In design it is easy to see. These four examples have different prompts, same result: Inter font, purple gradient, sparkle.\n- Anthropic wrote that without direction, an LLM almost always goes to Inter and purple gradient.\n- So for now, AI has no taste (selera). The taste is ours.\n- [keep for the debate: Simon Willison says not all AI content is slop, only content made carelessly and pushed to people who didn’t ask]",
-  },
-  {
     id: "capability",
     title: "Capability ≠ Expertise",
     kind: "canvas",
@@ -383,7 +375,7 @@ computeChapters()
  * Added slides that were moved into this file (added slide → its slide here). The added copy is
  * hidden; anything added after it follows the slide here instead.
  */
-const BAKED: Record<string, string> = { "new-cd2c4907": "hi-ryo", "new-ca84cb34": "hi-esa", "new-99f03465": "ai-slop" }
+const BAKED: Record<string, string> = { "new-cd2c4907": "hi-ryo", "new-ca84cb34": "hi-esa", "new-99f03465": "both-hit-a-wall" }
 
 /**
  * Each added slide goes right after the slide it was added after (oldest first, so a
@@ -1130,44 +1122,6 @@ function SlideContent({
         </>
       )
     }
-
-    case "ai-slop":
-      return (
-        <Canvas page="Experiment · Ryo">
-          <At x={5.6} y={6.2} w={40}>
-            <p className="font-sans text-[1.1cqw] text-[#0D99FF]">Ever heard of it?</p>
-            <Display size={6} className="mt-[0.3cqw] leading-[1]">
-              AI slop.
-            </Display>
-            <div className="mt-[1.5cqw]">
-              <Quote size={1.5} by="Merriam-Webster" source="“slop”, 2025 Word of the Year">
-                Digital content of low quality that is produced usually in quantity by means of artificial intelligence.
-              </Quote>
-            </div>
-            <Text size={1.55} className="mt-[1.5cqw] text-[#3F3F3F]">
-              It feels generic. Like you’ve seen it somewhere before. No&nbsp;soul.
-            </Text>
-            <div className="mt-[1.6cqw] border-l-[0.3cqw] border-[#141414] pl-[1.4cqw]">
-              <Text size={2.1}>For now, AI has no taste.</Text>
-              <Text size={1.5} className="mt-[0.4cqw] text-[#6B6B6B]">
-                The taste is us: how we judge what AI gives back.
-              </Text>
-            </div>
-          </At>
-          {SLOP_SHOTS.map(([prompt, Shot], at) => (
-            <Frame key={prompt} name={`prompt: “${prompt}”`} x={50.4 + (at % 2) * 22.6} y={6.8 + Math.floor(at / 2) * 17.4} w={21.6} h={14.8}>
-              <Shot />
-            </Frame>
-          ))}
-          <At x={50.4} y={41.4} w={44.2}>
-            <Quote size={1.12} by="Anthropic" source="the company behind Claude · “Improving frontend design through Skills”, Nov 2025">
-              …when you ask an LLM to build a landing page without guidance, it will almost always conform to Inter fonts,
-              purple gradients on white backgrounds, and minimal animations.
-            </Quote>
-          </At>
-          <Cursor x={75} y={17.3} name="Ryo" color={C.ryo} chat="Four prompts. One look." />
-        </Canvas>
-      )
 
     case "starting-advantage":
       return (
@@ -2108,204 +2062,6 @@ function Feeling({ cursor = true }: { cursor?: boolean }) {
 }
 
 /** One of the near-identical apps AI keeps generating: the same template, a different name. */
-/* AI slop examples: four different prompts, one look. On purpose: Inter, purple-to-pink gradients,
-   sparkles and emoji, soft purple shadows, generic copy. */
-const SLOP_GRAD = "bg-gradient-to-r from-[#7C3AED] to-[#DB2777]"
-const SLOP_TEXT = "bg-gradient-to-r from-[#7C3AED] to-[#DB2777] bg-clip-text text-transparent"
-const SLOP_SHADOW = "shadow-[0_0.25cqw_0.9cqw_rgba(124,58,237,0.18)]"
-
-function SlopLanding() {
-  return (
-    <div className="relative h-full overflow-hidden bg-white font-sans text-[#0F0A2E]">
-      <div className="absolute -left-[3cqw] -top-[4cqw] h-[10cqw] w-[10cqw] rounded-full bg-[#C4B5FD] opacity-60 blur-[2cqw]" />
-      <div className="absolute -right-[3cqw] top-[3cqw] h-[9cqw] w-[9cqw] rounded-full bg-[#F9A8D4] opacity-50 blur-[2cqw]" />
-      <div className="relative flex items-center justify-between px-[0.9cqw] pt-[0.7cqw]">
-        <span className="flex items-center gap-[0.3cqw] text-[0.62cqw] font-bold">
-          <span className={`h-[0.7cqw] w-[0.7cqw] rounded-[0.2cqw] ${SLOP_GRAD}`} />
-          Nexora
-        </span>
-        <span className="flex gap-[0.7cqw] text-[0.42cqw] text-[#6B7280]">
-          <span>Features</span>
-          <span>Pricing</span>
-          <span>About</span>
-        </span>
-        <span className={`rounded-full px-[0.55cqw] py-[0.2cqw] text-[0.42cqw] font-semibold text-white ${SLOP_GRAD}`}>Get started</span>
-      </div>
-      <div className="relative mt-[1.3cqw] flex flex-col items-center px-[1cqw] text-center">
-        <span className="rounded-full border border-[#DDD6FE] bg-[#F5F3FF]/80 px-[0.55cqw] py-[0.15cqw] text-[0.42cqw] font-medium text-[#6D28D9]">
-          ✨ Introducing Nexora AI →
-        </span>
-        <p className="mt-[0.6cqw] text-[1.4cqw] font-extrabold leading-[1.05] tracking-[-0.03em]">
-          Supercharge your
-          <br />
-          <span className={SLOP_TEXT}>workflow</span>
-        </p>
-        <p className="mt-[0.45cqw] text-[0.5cqw] leading-[1.35] text-[#6B7280]">
-          The all-in-one platform to build, ship
-          <br />
-          and scale faster than ever.
-        </p>
-        <div className="mt-[0.7cqw] flex gap-[0.4cqw]">
-          <span className={`rounded-full px-[0.7cqw] py-[0.3cqw] text-[0.46cqw] font-semibold text-white ${SLOP_GRAD} ${SLOP_SHADOW}`}>
-            Get started free →
-          </span>
-          <span className="rounded-full border border-[#E5E7EB] bg-white px-[0.7cqw] py-[0.3cqw] text-[0.46cqw] font-semibold">▶ Watch demo</span>
-        </div>
-        <p className="mt-[0.7cqw] text-[0.4cqw] text-[#9CA3AF]">⭐⭐⭐⭐⭐ Loved by 10,000+ teams</p>
-      </div>
-    </div>
-  )
-}
-
-function SlopDashboard() {
-  const stats: [string, string, string, string][] = [
-    ["💰", "Balance", "$12,480", "+12.5%"],
-    ["📈", "Income", "$4,820", "+8.2%"],
-    ["🎯", "Goals", "76%", "+23%"],
-  ]
-  return (
-    <div className="flex h-full overflow-hidden bg-[#F8F7FF] font-sans text-[#0F0A2E]">
-      <div className="flex w-[2.2cqw] flex-col items-center gap-[0.5cqw] bg-white py-[0.7cqw]">
-        <span className={`h-[0.9cqw] w-[0.9cqw] rounded-[0.25cqw] ${SLOP_GRAD}`} />
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={`h-[0.55cqw] w-[0.55cqw] rounded-[0.15cqw] ${i === 0 ? "bg-[#EDE9FE]" : "bg-[#F3F4F6]"}`} />
-        ))}
-      </div>
-      <div className="flex-1 p-[0.8cqw]">
-        <div className="flex items-start justify-between">
-          <div>
-            <p className="text-[0.82cqw] font-bold leading-[1.15]">Good morning, Alex 👋</p>
-            <p className="text-[0.44cqw] text-[#6B7280]">Here’s what’s happening with your money today.</p>
-          </div>
-          <span className="flex items-center gap-[0.15cqw] rounded-full bg-[#DCFCE7] px-[0.35cqw] py-[0.1cqw] text-[0.38cqw] font-semibold text-[#15803D]">
-            <span className="h-[0.25cqw] w-[0.25cqw] rounded-full bg-[#22C55E]" /> Live
-          </span>
-        </div>
-        <div className="mt-[0.55cqw] grid grid-cols-3 gap-[0.4cqw]">
-          {stats.map(([icon, label, value, delta]) => (
-            <div key={label} className={`rounded-[0.55cqw] bg-white p-[0.4cqw] ${SLOP_SHADOW}`}>
-              <div className="flex items-center justify-between">
-                <span className="text-[0.55cqw]">{icon}</span>
-                <span className="rounded-full bg-[#DCFCE7] px-[0.2cqw] text-[0.36cqw] font-semibold text-[#15803D]">{delta}</span>
-              </div>
-              <p className="mt-[0.2cqw] text-[0.4cqw] text-[#6B7280]">{label}</p>
-              <p className="text-[0.72cqw] font-bold leading-[1.1]">{value}</p>
-            </div>
-          ))}
-        </div>
-        <div className={`mt-[0.45cqw] rounded-[0.55cqw] bg-white p-[0.4cqw] ${SLOP_SHADOW}`}>
-          <p className="text-[0.42cqw] font-semibold">Spending overview ✨</p>
-          <svg viewBox="0 0 200 44" className="mt-[0.2cqw] block h-[2.6cqw] w-full" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="slop-area" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stopColor="#8B5CF6" stopOpacity="0.45" />
-                <stop offset="1" stopColor="#EC4899" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path d="M0 34 C 20 30, 30 18, 50 22 S 85 36, 105 20 S 150 6, 170 14 S 192 8, 200 4 L200 44 L0 44Z" fill="url(#slop-area)" />
-            <path d="M0 34 C 20 30, 30 18, 50 22 S 85 36, 105 20 S 150 6, 170 14 S 192 8, 200 4" fill="none" stroke="#8B5CF6" strokeWidth="2" />
-          </svg>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function SlopPricing() {
-  const plans: [string, string, string, boolean][] = [
-    ["Starter", "$0", "Get started", false],
-    ["Pro", "$29", "Upgrade now ✨", true],
-    ["Enterprise", "Custom", "Contact sales", false],
-  ]
-  return (
-    <div className="h-full overflow-hidden bg-gradient-to-b from-[#F5F3FF] to-white px-[0.8cqw] pt-[0.8cqw] font-sans text-[#0F0A2E]">
-      <p className="text-center text-[0.95cqw] font-extrabold leading-[1.1] tracking-[-0.02em]">
-        Simple, <span className={SLOP_TEXT}>transparent</span> pricing
-      </p>
-      <p className="mt-[0.2cqw] text-center text-[0.44cqw] text-[#6B7280]">No hidden fees. Cancel anytime. 🚀</p>
-      <div className="mt-[0.8cqw] grid grid-cols-3 items-end gap-[0.45cqw]">
-        {plans.map(([name, price, cta, hot]) => (
-          <div
-            key={name}
-            className={`relative rounded-[0.6cqw] bg-white p-[0.5cqw] ${hot ? `${SLOP_SHADOW} outline outline-[0.12cqw] outline-[#A78BFA]` : "border border-[#EEF0F4]"}`}
-          >
-            {hot && (
-              <span className={`absolute -top-[0.45cqw] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-[0.35cqw] py-[0.08cqw] text-[0.34cqw] font-semibold text-white ${SLOP_GRAD}`}>
-                Most popular 🔥
-              </span>
-            )}
-            <p className="text-[0.44cqw] font-semibold text-[#6B7280]">{name}</p>
-            <p className="text-[0.95cqw] font-extrabold leading-[1.2]">
-              {price}
-              {price.startsWith("$") && <span className="text-[0.4cqw] font-medium text-[#9CA3AF]">/mo</span>}
-            </p>
-            <div className="mt-[0.25cqw] space-y-[0.12cqw] text-[0.36cqw] text-[#4B5563]">
-              <p>✓ Unlimited projects</p>
-              <p>✓ AI-powered insights</p>
-              {hot && <p>✓ Priority support</p>}
-            </div>
-            <p
-              className={`mt-[0.4cqw] rounded-full py-[0.18cqw] text-center text-[0.38cqw] font-semibold ${hot ? `text-white ${SLOP_GRAD}` : "bg-[#F3F4F6]"}`}
-            >
-              {cta}
-            </p>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function SlopHabit() {
-  const habits: [string, string, boolean][] = [
-    ["💧", "Drink water", true],
-    ["🧘", "Meditate", true],
-    ["📚", "Read 10 pages", false],
-  ]
-  return (
-    <div className="flex h-full justify-center overflow-hidden bg-[#EDE9FE] pt-[0.7cqw] font-sans text-[#0F0A2E]">
-      <div className="w-[8.6cqw] rounded-t-[1cqw] bg-white px-[0.55cqw] pt-[0.6cqw] shadow-[0_0.3cqw_1.2cqw_rgba(124,58,237,0.22)]">
-        <div className="flex items-center justify-between">
-          <p className="text-[0.6cqw] font-bold">Hi, Sarah ✨</p>
-          <span className={`h-[0.7cqw] w-[0.7cqw] rounded-full ${SLOP_GRAD}`} />
-        </div>
-        <div className={`mt-[0.45cqw] flex items-center justify-between rounded-[0.55cqw] p-[0.5cqw] text-white ${SLOP_GRAD}`}>
-          <div>
-            <p className="text-[0.4cqw] opacity-90">You’re on fire 🔥</p>
-            <p className="text-[0.72cqw] font-extrabold leading-[1.1]">12-day streak</p>
-          </div>
-          <svg viewBox="0 0 36 36" className="h-[1.6cqw] w-[1.6cqw]">
-            <circle cx="18" cy="18" r="14" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="4" />
-            <circle cx="18" cy="18" r="14" fill="none" stroke="white" strokeWidth="4" strokeDasharray="66 88" strokeLinecap="round" transform="rotate(-90 18 18)" />
-            <text x="18" y="21.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="white">75%</text>
-          </svg>
-        </div>
-        <p className="mt-[0.5cqw] text-[0.44cqw] font-semibold">Today’s habits</p>
-        <div className="mt-[0.25cqw] space-y-[0.25cqw]">
-          {habits.map(([icon, label, done]) => (
-            <div key={label} className="flex items-center gap-[0.3cqw] rounded-[0.4cqw] bg-[#F8F7FF] px-[0.35cqw] py-[0.25cqw]">
-              <span className="text-[0.5cqw]">{icon}</span>
-              <span className="flex-1 text-[0.42cqw]">{label}</span>
-              <span
-                className={`flex h-[0.5cqw] w-[0.5cqw] items-center justify-center rounded-full text-[0.32cqw] text-white ${done ? SLOP_GRAD : "border border-[#C4B5FD] bg-white"}`}
-              >
-                {done ? "✓" : ""}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const SLOP_SHOTS: [string, () => ReactNode][] = [
-  ["landing page", SlopLanding],
-  ["finance dashboard", SlopDashboard],
-  ["pricing page", SlopPricing],
-  ["habit tracker app", SlopHabit],
-]
-
 /** "Capability ≠ Expertise", also the picture under its build step "At least for now." */
 function Capability() {
   return (
