@@ -265,7 +265,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Esa",
     chapter: "The debate",
-    note: "Tapi kita coba zoom-out terlebih dahulu...\n- Apakah di hari ini sebenarnya kita perlu expertise (keahlian)? Apakah expertise itu penting?\n- Kalau user nggak sadar ada masalah, apakah itu beneran masalah?",
+    note: "Tapi kita coba zoom-out terlebih dahulu...\n- Apakah di hari ini sebenarnya kita perlu expertise (keahlian)? Apakah expertise itu penting?\n- Kalau user nggak sadar ada masalah, apakah itu beneran masalah?\n- [jangan dijawab dulu — masuk ke debat]",
   },
   {
     id: "perf-critique",
@@ -305,7 +305,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Esa",
     chapter: "What matters",
-    note: "- Empat hal yang perlu kita putusin: apa yang perlu diperbaiki, apa yang bisa dibiarin dulu, risiko mana yang haram di-skip, dan gimana nge-balance kualitas vs kecepatan.\n- [slowly, so it sticks] Buat mulai bikin, nggak harus jadi expert. Tapi buat tahu mana yang penting — dan risiko mana yang nggak boleh lolos — tetap butuh judgment (dan judgment itu datang dari depth).\n- [handoff to Ryo] Biar gampang diinget pas balik kantor besok, kita rangkum jadi 3 rules simpel. Yo, keluarin.",
+    note: "- Jadi jawaban dari pertanyaan tadi: iya, expertise tetap penting — tapi bukan buat bikin semuanya sempurna.\n- User nggak sadar 2px meleset, tapi user juga nggak sadar kalau security bolong atau app lemot di HP kentang — sampai kejadian.\n- Di situlah 20% judgment kepake: tahu mana yang perlu diperbaiki, mana yang boleh dibiarin dulu, risiko mana yang haram lolos, dan balance kualitas vs kecepatan.\n- [slowly, so it sticks] Buat mulai bikin, nggak harus jadi expert. Tapi buat tahu mana yang penting tetap butuh judgment — dan judgment datang dari depth.\n- [handoff to Ryo] Biar gampang diinget besok ke kantor, kita rangkum jadi 3 rules simpel. Yo, keluarin.",
   },
   {
     id: "petuah",
