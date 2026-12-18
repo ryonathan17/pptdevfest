@@ -1678,27 +1678,18 @@ function SlideContent({
               <EsaAppMock />
             </div>
           )}
-          {[
-            [1, 76, 17.4],
-            [2, 69.2, 24.6],
-          ].map(([n, x, y]) => (
-            <span
-              key={n}
-              className="absolute z-20 flex size-[2cqw] items-center justify-center rounded-full rounded-bl-none border-[0.15cqw] border-white font-sans text-[0.9cqw] font-semibold text-white shadow-[0_0.1cqw_0.4cqw_rgba(0,0,0,0.2)]"
-              style={{ left: cq(x), top: cq(y), background: C.ryo }}
-            >
-              {n}
-            </span>
-          ))}
-          <At x={6} y={20.6} w={40}>
-            <div className="space-y-[0.8cqw]">
-              <ReviewNote name="Ryo" color={C.ryo} pin={1} compact>
+          <span
+            className="absolute z-20 flex size-[2cqw] items-center justify-center rounded-full rounded-bl-none border-[0.15cqw] border-white font-sans text-[0.9cqw] font-semibold text-white shadow-[0_0.1cqw_0.4cqw_rgba(0,0,0,0.2)]"
+            style={{ left: cq(76), top: cq(17.4), background: C.ryo }}
+          >
+            R
+          </span>
+          <At x={6} y={23} w={40}>
+            <div className="space-y-[0.9cqw]">
+              <ReviewNote name="Ryo" color={C.ryo}>
                 Desainnya AI banget. Bagus sih, tapi nggak ada identity-nya. Semua orang bikin yang mirip.
               </ReviewNote>
-              <ReviewNote name="Ryo" color={C.ryo} pin={2} compact>
-                Gradient card, 4 tile pastel, ring chart: template fintech. Yang bikin beda itu kalian berdua. Angkat itu.
-              </ReviewNote>
-              <ReviewNote name="Esa" color={C.esa} reply compact>
+              <ReviewNote name="Esa" color={C.esa} reply>
                 Tapi orang paham cara pakainya, kan? Emang mereka peduli?
               </ReviewNote>
             </div>
