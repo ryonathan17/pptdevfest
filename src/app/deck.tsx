@@ -313,7 +313,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Petuah Gen Z™",
-    note: "- Kita boleh eksplorasi ke role lain, tapi jangan sampai kita cosplay jadi expert. AI bisa bantu kita menambah range (jangkauan), bukan bikin kita pura-pura tahu (fake depth).\n- Kalau AI bilang “Done”, dicek lagi [click toast: generated ✓, tested ✕, reviewed ✕] — karena yang test dan review tetap manusia lagi buat menyelaraskan dengan requirements yang dibutuhkan.\n- [handoff to Esa] Nah, itu buat hari ini. Tapi ke depannya, nasib role designer sama SWE gimana? Sa?",
+    note: "- Kita boleh eksplorasi ke role lain, tapi jangan sampai kita cosplay jadi expert. AI bisa bantu kita menambah range (jangkauan), bukan bikin kita larping (pura-pura jadi expert).\n- Kalau AI bilang “Done”, dicek lagi [click toast: generated ✓, tested ✕, reviewed ✕] — karena yang test dan review tetap manusia lagi buat menyelaraskan dengan requirements yang dibutuhkan.\n- [handoff to Esa] Nah, itu buat hari ini. Tapi ke depannya, nasib role designer sama SWE gimana? Sa?",
   },
   {
     id: "outcomes",
@@ -2441,7 +2441,7 @@ function Petuah({ preview }: { preview: boolean }) {
           <Text size={1.75} className="mt-[1.2cqw] leading-[1.28]">
             AI buat nambah range,
             <br />
-            <span className="text-[#8A8A8A]">bukan buat nge-fake depth.</span>
+            <span className="text-[#8A8A8A]">bukan buat larping jadi expert.</span>
           </Text>
         </At>
         <At x={47} y={22.2} w={37}>
