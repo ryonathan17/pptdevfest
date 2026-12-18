@@ -293,7 +293,7 @@ const baseSlides: Slide[] = [
   },
   {
     id: "expertise-tool",
-    title: "Expertise is not the goal. It's a tool.",
+    title: "Expertise is just a tool.",
     kind: "canvas",
     speaker: "Ryo",
     chapter: "What matters",
@@ -1726,9 +1726,12 @@ function SlideContent({
           <Frame name="Expertise" x={6} y={8} w={88} h={41}>
             <At x={4} y={4.4}>
               <Display size={6.2} className="leading-[1.02]">
-                <span className="text-[#9A9A9A]">Expertise is not the goal.</span>
-                <br />
-                It’s a tool.
+                <span className="font-normal">
+                  Expertise is
+                  <br />
+                  just a
+                </span>{" "}
+                <span className="font-extrabold">tool.</span>
               </Display>
             </At>
             <At x={4} y={27.6} w={36}>
