@@ -144,7 +144,16 @@ const baseSlides: Slide[] = [
     speaker: "Ryo",
     chapter: "Designer POV",
     build: true,
-    note: "- [click: “the feeling” is crossed out, a new paper drops]\n- “I start with the context and the prompt.”\n- [pause, wait for the laugh]\n- If building a product is this easy, where is the designer’s advantage?",
+    note: "- [click: “the feeling” is crossed out, a new paper drops]\n- “I start with the context and the prompt.”\n- [pause, wait for the laugh]",
+  },
+  {
+    id: "designer-prompt",
+    title: "A designer’s prompt.",
+    kind: "canvas",
+    speaker: "Ryo",
+    chapter: "Designer POV",
+    build: true,
+    note: "- [click: the prompt box comes in]\n- This is how I prompt. Context first: the design file, the brand guide, notes from user interviews.\n- Then exact words: the gap between the cards is too far, make it 16px, padding 24px, keep the total balance as the hero.\n- Those words come from design knowledge. AI follows them, it doesn’t invent them.\n- If building a product is this easy, where is the designer’s advantage?",
   },
   {
     id: "starting-advantage",
@@ -192,7 +201,7 @@ const baseSlides: Slide[] = [
     kind: "editor",
     speaker: "Esa",
     chapter: "Engineer POV",
-    note: "- Before, when I needed design, I was blocked waiting for a designer. Now? Just prompt.\n- [point at the two prompts] Look how a designer prompts: “the gap is too far, make it 16, padding 24”. Exact.\n- And how I prompt: “shadcn, responsive, dark mode”. Exact too, but about code, not about how it looks.\n- AI says done to both. It gives me access to design: UI exploration, fast prototypes. But not design judgment (penilaian desain).\n- That is why the last line says: designers are still needed.",
+    note: "- Before, when I needed design, I was blocked waiting for a designer. Now? Just prompt.\n- [read the two prompts out loud] I ask in engineer words: shadcn, responsive, dark mode. Then: make it look like a designer made it.\n- AI says done both times. It gives me access to design: UI exploration, fast prototypes. But not design judgment (penilaian desain).\n- Remember Ryo’s prompt? Gap 16, padding 24. Different words.\n- That is why the last line says: designers are still needed.",
   },
   {
     id: "i-have-something",
@@ -1073,7 +1082,11 @@ function SlideContent({
       return <Feeling />
 
     case "feeling-prompt":
+    case "designer-prompt": {
       // Build on "I start with the feeling.": the line gets crossed out, then a new paper drops in.
+      // "designer-prompt" is the next click: the same picture, with Ryo's real prompt on top.
+      const prompt = slides[index].id === "designer-prompt"
+      const animate = !preview && !prompt
       return (
         <>
           <Feeling cursor={false} />
@@ -1090,11 +1103,11 @@ function SlideContent({
               stroke={C.ryo}
               strokeWidth={7.5}
               strokeLinecap="round"
-              className={preview ? "" : "strike-draw"}
+              className={animate ? "strike-draw" : ""}
             />
           </svg>
           <div className="absolute rotate-[-2.5deg]" style={{ left: cq(3.2), top: cq(9.6), width: cq(37.6) }}>
-            <div className={preview ? "" : "build-pop"} style={preview ? undefined : { animationDelay: "620ms" }}>
+            <div className={animate ? "build-pop" : ""} style={animate ? { animationDelay: "620ms" } : undefined}>
               <p className="mb-[0.35cqw] whitespace-nowrap font-sans text-[0.76cqw] text-[#0D99FF]">feeling — v4 (for real)</p>
               <div className="relative bg-white p-[2.6cqw] text-[#141414] shadow-[0_1.2cqw_3cqw_rgba(0,0,0,0.22),0_0.15cqw_0.4cqw_rgba(0,0,0,0.1)]">
                 <span className="pointer-events-none absolute inset-0 border-[0.1cqw] border-[#0D99FF]" />
@@ -1108,11 +1121,15 @@ function SlideContent({
               </div>
             </div>
           </div>
-          <div className={preview ? "" : "build-pop-late"} style={preview ? undefined : { animationDelay: "1150ms" }}>
-            <Cursor x={39} y={33.6} name="Ryo" color={C.ryo} chat="Okay. Not anymore." />
-          </div>
+          {!prompt && (
+            <div className={animate ? "build-pop-late" : ""} style={animate ? { animationDelay: "1150ms" } : undefined}>
+              <Cursor x={39} y={33.6} name="Ryo" color={C.ryo} chat="Okay. Not anymore." />
+            </div>
+          )}
+          {prompt && <DesignerPrompt preview={preview} />}
         </>
       )
+    }
 
     case "ai-slop":
       return (
@@ -1355,18 +1372,16 @@ function SlideContent({
           status={{ mode: "NORMAL", branch: "main", file: "engineer-pov.md", right: ["markdown", "1:1"] }}
           focus="split"
           split={
-            <div className="font-mono text-[1.5cqw] leading-[1.6]">
-              <p style={{ color: NV.dim }}># a designer’s prompt</p>
-              <p><NvPrompt cwd="~/ryo">agent "the gap between the cards is too far. make it 16px, padding 24px"</NvPrompt></p>
-              <p style={{ color: NV.green }}>✓ Home.tsx updated · gap 16px · padding 24px</p>
-              <p className="mt-[0.9cqw]" style={{ color: NV.dim }}># an engineer’s prompt</p>
+            <div className="font-mono text-[1.75cqw] leading-[1.7]">
               <p><NvPrompt cwd="~/esa">agent "build the dashboard with shadcn. responsive, dark mode"</NvPrompt></p>
               <p style={{ color: NV.green }}>✓ Dashboard.tsx created · 14 components</p>
+              <p><NvPrompt cwd="~/esa">agent "make it look like a designer made it"</NvPrompt></p>
+              <p style={{ color: NV.green }}>✓ done. added gradients ✨</p>
               <p style={{ color: NV.yellow }}>⚠ peer designer@"*" is still required</p>
             </div>
           }
-          splitStatus={{ mode: "TERMINAL", file: "term://~/esa//zsh", right: ["zsh", "7:1"] }}
-          splitHeight={25}
+          splitStatus={{ mode: "TERMINAL", file: "term://~/esa//zsh", right: ["zsh", "5:1"] }}
+          splitHeight={23}
           cmdline={<span className="font-semibold">-- TERMINAL --</span>}
         >
           <div className="pt-[1.2cqw]">
@@ -1930,6 +1945,56 @@ function SlideContent({
 }
 
 /* ----------------------------------------------------------- slide helpers */
+
+/** Slide "A designer’s prompt.": Ryo's prompt box, context first, then exact words. White, like the design tools. */
+function DesignerPrompt({ preview }: { preview: boolean }) {
+  const files: [string, string, string][] = [
+    ["FIG", "home-v4.fig", "#A259FF"],
+    ["PDF", "brand-guide.pdf", "#F24822"],
+    ["MD", "user-interviews.md", "#6B6B6B"],
+  ]
+  return (
+    <div className="absolute inset-0 z-20">
+      <div className={`absolute inset-0 bg-[#111111]/20 ${preview ? "" : "build-dim"}`} />
+      <div className="absolute" style={{ left: cq(42), top: cq(6.6), width: cq(51) }}>
+        <div className={preview ? "" : "build-pop"}>
+          <div className="rounded-[1cqw] bg-white p-[1.5cqw] font-sans text-[#141414] shadow-[0_1.4cqw_3.6cqw_rgba(0,0,0,0.3),0_0.2cqw_0.5cqw_rgba(0,0,0,0.12)]">
+            <p className="text-[0.85cqw] font-semibold uppercase tracking-[0.08em] text-[#8A8A8A]">Context</p>
+            <div className="mt-[0.7cqw] flex gap-[0.8cqw]">
+              {files.map(([kind, name, color]) => (
+                <span key={name} className="flex items-center gap-[0.6cqw] rounded-[0.5cqw] border-[0.08cqw] border-[#E2E2E2] bg-[#F7F7F7] py-[0.5cqw] pl-[0.5cqw] pr-[0.9cqw]">
+                  <span
+                    className="flex h-[1.9cqw] w-[2.4cqw] items-center justify-center rounded-[0.3cqw] text-[0.65cqw] font-bold text-white"
+                    style={{ background: color }}
+                  >
+                    {kind}
+                  </span>
+                  <span className="text-[1cqw] text-[#3F3F3F]">{name}</span>
+                </span>
+              ))}
+            </div>
+            <p className="mt-[1.3cqw] text-[0.85cqw] font-semibold uppercase tracking-[0.08em] text-[#8A8A8A]">Prompt</p>
+            <p className="mt-[0.5cqw] text-[1.7cqw] leading-[1.38]">
+              The gap between the cards is too far. Make it <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">16px</span>,
+              padding <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">24px</span>. Keep the total balance as the hero.
+            </p>
+            <div className="mt-[1.3cqw] flex items-center justify-between">
+              <span className="rounded-full border-[0.08cqw] border-[#DADADA] px-[0.9cqw] py-[0.35cqw] text-[0.9cqw] text-[#6B6B6B]">+ Add context</span>
+              <span className="flex size-[2.6cqw] items-center justify-center rounded-full bg-[#141414] text-white">
+                <svg viewBox="0 0 24 24" className="size-[1.3cqw]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 19V5m-6 6 6-6 6 6" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className={preview ? "" : "build-pop-late"} style={preview ? undefined : { animationDelay: "900ms" }}>
+        <Cursor x={77} y={28.6} name="Ryo" color={C.ryo} chat="Context first. Then exact words." />
+      </div>
+    </div>
+  )
+}
 
 /** Closing: Astra 6.3 is asked for a pantun first; on the next click the pantun comes in. */
 function ThankYou({ pantunShown, preview }: { pantunShown: boolean; preview: boolean }) {
