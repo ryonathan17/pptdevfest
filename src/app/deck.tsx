@@ -704,6 +704,7 @@ function ReviewNote({
   dark = false,
   reply = false,
   compact = false,
+  pin,
   children,
 }: {
   name: string
@@ -712,6 +713,8 @@ function ReviewNote({
   reply?: boolean
   /** Tighter, for a longer thread. */
   compact?: boolean
+  /** Number of the pin on the design this comment belongs to. */
+  pin?: number
   children: ReactNode
 }) {
   return (
@@ -722,7 +725,7 @@ function ReviewNote({
     >
       <p className="flex items-center gap-[0.6cqw] text-[0.9cqw]">
         <span className="flex size-[1.5cqw] items-center justify-center rounded-full text-[0.75cqw] font-semibold text-white" style={{ background: color }}>
-          {name[0]}
+          {pin ?? name[0]}
         </span>
         <span className="font-semibold">{name}</span>
         <span className={dark ? "text-[#565F89]" : "text-[#9A9A9A]"}>{reply ? "replied" : "commented"}</span>
@@ -1675,18 +1678,27 @@ function SlideContent({
               <EsaAppMock />
             </div>
           )}
-          <span
-            className="absolute z-20 flex size-[2cqw] items-center justify-center rounded-full rounded-bl-none border-[0.15cqw] border-white font-sans text-[0.9cqw] font-semibold text-white shadow-[0_0.1cqw_0.4cqw_rgba(0,0,0,0.2)]"
-            style={{ left: cq(76), top: cq(17.4), background: C.ryo }}
-          >
-            R
-          </span>
-          <At x={6} y={24} w={38}>
-            <div className="space-y-[0.9cqw]">
-              <ReviewNote name="Ryo" color={C.ryo}>
-                Ini desainnya AI banget, nggak punya identity.
+          {[
+            [1, 76, 17.4],
+            [2, 69.2, 24.6],
+          ].map(([n, x, y]) => (
+            <span
+              key={n}
+              className="absolute z-20 flex size-[2cqw] items-center justify-center rounded-full rounded-bl-none border-[0.15cqw] border-white font-sans text-[0.9cqw] font-semibold text-white shadow-[0_0.1cqw_0.4cqw_rgba(0,0,0,0.2)]"
+              style={{ left: cq(x), top: cq(y), background: C.ryo }}
+            >
+              {n}
+            </span>
+          ))}
+          <At x={6} y={20.6} w={40}>
+            <div className="space-y-[0.8cqw]">
+              <ReviewNote name="Ryo" color={C.ryo} pin={1} compact>
+                Desainnya AI banget. Bagus sih, tapi nggak ada identity-nya. Semua orang bikin yang mirip.
               </ReviewNote>
-              <ReviewNote name="Esa" color={C.esa} reply>
+              <ReviewNote name="Ryo" color={C.ryo} pin={2} compact>
+                Gradient card, 4 tile pastel, ring chart: template fintech. Yang bikin beda itu kalian berdua. Angkat itu.
+              </ReviewNote>
+              <ReviewNote name="Esa" color={C.esa} reply compact>
                 Tapi orang paham cara pakainya, kan? Emang mereka peduli?
               </ReviewNote>
             </div>
