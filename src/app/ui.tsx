@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react"
+import gdgLogo from "/src/imports/logos/gdg-bandung.webp?url"
 
 /*
  * Visual language: every slide is a screenshot of a tool.
@@ -57,6 +58,9 @@ export function Canvas({
       style={{ background: C.canvas, ...style }}
     >
       {children}
+      <div className={`absolute left-[1.2cqw] top-[1.2cqw] z-20 px-[0.8cqw] py-[0.5cqw] ${floating}`}>
+        <img src={gdgLogo} alt="Google Developer Group Bandung" className="block h-[1.45cqw] w-auto" draggable={false} />
+      </div>
       {zoom && (
         <div
           className={`absolute right-[1.2cqw] top-[1.2cqw] z-20 px-[0.8cqw] py-[0.55cqw] text-[0.72cqw] text-[#555] ${floating}`}

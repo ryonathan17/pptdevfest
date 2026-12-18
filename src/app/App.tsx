@@ -548,7 +548,7 @@ function Deck() {
             </span>
           </button>
           {index === outputsIndex() && !fullscreen && (
-            <div className="absolute inset-x-[4%] top-[3.5%] z-30 flex justify-between">
+            <div className="absolute left-[15%] right-[4%] top-[3.5%] z-30 flex justify-between">
               {["Ryo", "Esa"].map((name, position) => (
                 <div key={name} className="flex items-center gap-1">
                   <label

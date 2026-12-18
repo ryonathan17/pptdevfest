@@ -926,6 +926,7 @@ function SlideContent({
               </div>
             </div>
           </Window>
+          <Mascot name="gdg-mascot-crew" x={82} y={4.2} h={13} />
           <Cursor x={49.5} y={26.5} name="Esa" color={C.esa} />
           <Cursor x={82.5} y={27.5} name="Ryo" color={C.ryo} />
         </Canvas>
@@ -2038,9 +2039,25 @@ function ThankYou({ pantunShown, preview }: { pantunShown: boolean; preview: boo
           />
         </div>
       </Window>
+      <Mascot name="gdg-mascot-solo" x={78.5} y={40.5} h={14.5} />
       <Cursor x={37.5} y={17.5} name="Ryo" color={C.ryo} />
       <Cursor x={29} y={30.5} name="Esa" color={C.esa} />
     </Canvas>
+  )
+}
+
+/** GDG Bandung mascot art from the DevFest template, placed on the canvas like a dropped-in image. */
+function Mascot({ name, x, y, h }: { name: string; x: number; y: number; h: number }) {
+  const src = asset(LOGOS, name)
+  if (!src) return null
+  return (
+    <img
+      src={src}
+      alt="GDG Bandung mascot"
+      draggable={false}
+      className="pointer-events-none absolute z-10 w-auto select-none"
+      style={{ left: `${x}cqw`, top: `${y}cqw`, height: `${h}cqw` }}
+    />
   )
 }
 
