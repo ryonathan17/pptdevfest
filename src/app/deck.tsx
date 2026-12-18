@@ -87,7 +87,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo + Esa",
     chapter: "Opening",
-    note: "- Hi everyone! We are Ryo and Esa.\n- Look at the title. It is in two places: Ryo’s design file and Esa’s editor.\n- Engineers design now. Designers code now. Good luck. [pause for the laugh]\n- It started with “vibe coding” by Andrej Karpathy, Feb 2025: say what you want, AI builds it, you check the result.\n- We tried it on the whole product. Not only code, design too.\n- Disclaimer: this is our experiment, not a prediction.",
+    note: "- Halo semua! Kita Ryo dan Esa.\n- Coba angkat tangan: siapa di sini engineer yang pernah bikin UI sendiri pakai AI? [pause]\n- Siapa designer yang pernah buka terminal atau nulis kode pakai AI? [pause]\n- Selamat — ini talk buat kalian.\n- Engineers design now. Designers code now. Good luck. [pause for the laugh]\n- Disclaimer: ini eksperimen kita berdua, bukan ramalan masa depan.",
   },
   {
     id: "hi-ryo",
@@ -111,7 +111,7 @@ const baseSlides: Slide[] = [
     kind: "split",
     speaker: "Ryo",
     chapter: "Opening",
-    note: "",
+    note: "Okee jadi lanjut dari yang awal, kita...\n- Mau membagikan 2 POV dari designer dan engineer",
   },
   {
     id: "since-october",
@@ -119,7 +119,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Esa",
     chapter: "Opening",
-    note: "- Fun fact: we have prepared this talk since October.\n- [short story: how it started, how many times we redid it, max 30 seconds]\n- The problem: AI moves faster than us. Tools and models changed halfway.\n- [click to “Then AI happened.”]",
+    note: "- Fun fact: persiapan dari Oktober\n- Update AI terlalu cepat: the model got better both in coding and designing\n- Untungnya slide ini pun dibuat AI",
   },
   {
     id: "then-ai",
@@ -127,7 +127,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Opening",
-    note: "- Before: a relay. Designer makes it, hands it to the engineer, done.\n- Then AI happened. Now both of us can touch design and code.\n- So the work becomes one loop, not a relay: problem, design, build, ship, learn, and again.\n- That loop is product engineering (rekayasa produk): owning the product end to end, not just your part.\n- Both of us can now run the whole loop. So what does that change for us?",
+    note: "- Explain briefly: product engineering (dari relay jadi satu loop: problem, design, build, ship, learn)\n- Plot twist, end with question: kalau dua-duanya bisa ngerjain satu loop, apa yang berubah?",
   },
   {
     id: "feeling",
@@ -144,7 +144,7 @@ const baseSlides: Slide[] = [
     speaker: "Ryo",
     chapter: "Designer POV",
     build: true,
-    note: "- [click: “the feeling” is crossed out, a new paper drops]\n- “I start with the context and the prompt.”\n- [pause, wait for the laugh]",
+    note: "- “I start with the context and the prompt.”\n- If building a product is this easy, where is the designer’s advantage?",
   },
   {
     id: "designer-prompt",
@@ -160,7 +160,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Designer POV",
-    note: "- Our starting advantage as designers: we understand users, interaction, visual hierarchy (urutan visual), product experience, and taste (selera).\n- [point at the hierarchy, spacing, and redline on this slide]\n- Taste is not only making things pretty. You can’t just export it.",
+    note: "Kalau misalnya sekarang bikin product makin mudah, terus apa sih value dari seorang designer?\n- Kelebihan designer: we understand users, interaction, visual hierarchy (urutan visual), product experience, and taste (selera).\n- FOCUS on Taste!",
   },
   {
     id: "build-button",
@@ -168,7 +168,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Designer POV",
-    note: "- Before, my work was a design file, at most a prototype. “Run” only played a Figma prototype.\n- Now “Run” gives a real product: it makes code, connects APIs, adds logic.\n- Have an idea? Just ask AI.\n- I feel like a product builder. But I don’t get system understanding for free.",
+    note: "- Before: prototype Figma\n- Now: Actual product\n- Have an idea? Just ask AI.\n- Dengan AI, Designer BEREVOLUSI menjadi Product Builder",
   },
   {
     id: "mcp",
@@ -176,7 +176,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Designer POV",
-    note: "- AI is no longer only in a chat box. It connects to my daily tools: Figma, browser, Google Docs, code repo.\n- Example: I made the WFC Riung Connect poster straight into Figma this way.\n- My reach grows. My understanding does not always grow with it.\n- [MCP is the technical part. Explain only if someone asks]",
+    note: "KARENAAAA\n- AI is no longer only in a chat box. It connects to my daily tools: Figma, browser, Google Docs, code repo.\n- Example:\n  - AI creates poster in Figma\n  - Menyimpan code di repository seperti GitHub\n- TAPI... walaupun aku menggunakan banyak tools, tidak berarti aku otomatis paham lebih banyak",
   },
   {
     id: "working-code",
@@ -184,7 +184,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Designer POV",
-    note: "- A reminder for myself.\n- The prototype runs fine… until the console turns red, or the app suddenly gets slow and nobody knows why.\n- Re-render (gambar ulang layar), long task (proses lama), N+1 query (database dipanggil berulang untuk tiap item): this is engineering knowledge. I usually don’t think of it.\n- Code that works is not the same as understanding the system.",
+    note: "TAPIIIIII... walau prototype-nya jalan, belum tentu aku paham terkait sistemnya itu sendiri.\n- Re-render (gambar ulang layar), long task (proses lama), 401 unauthorized, sampai TypeError di console: ini engineering knowledge yang biasanya nggak aku pikirin.\n- Codenya jalan, belum tentu paham sistemnya.",
   },
   {
     id: "hello-designer",
@@ -192,7 +192,7 @@ const baseSlides: Slide[] = [
     kind: "editor",
     speaker: "Esa",
     chapter: "Engineer POV",
-    note: "- From the engineer side, it is a similar story. Different tools.\n- My instinct goes to architecture, system limits, and implementation.\n- What matters: how to make it all really work.",
+    note: "- Nggak jauh beda sama designers.\n- Lebih sering mikirin architecture, limitasi sistemnya, and implementation.\n- What matters: how to make it all really work.",
   },
   {
     id: "access-to-design",
@@ -200,7 +200,7 @@ const baseSlides: Slide[] = [
     kind: "editor",
     speaker: "Esa",
     chapter: "Engineer POV",
-    note: "- Before, when I needed design, I was blocked waiting for a designer. Now? Just prompt.\n- [read the two prompts out loud] First I give AI links for reference: designs I like on Dribbble and Mobbin. Then: make it look like a designer made it.\n- AI says done both times. It gives me access to design: UI exploration, fast prototypes. But not design judgment (penilaian desain).\n- Remember Ryo’s prompt? He pointed at the exact problem in his own design: gap 16, padding 24. I can only point at other people’s designs.\n- That is why the last line says: designers are still needed.",
+    note: "- Before, when I needed design, I was blocked waiting for a designer. Now? Just prompt.\n- AI gives me access to design: UI exploration, fast prototypes. But not design judgment (penilaian desain).\n- That is why the last line says: designers are still needed.",
   },
   {
     id: "i-have-something",
@@ -208,7 +208,7 @@ const baseSlides: Slide[] = [
     kind: "editor",
     speaker: "Esa",
     chapter: "Engineer POV",
-    note: "- My position now: “I have something.” Designer, please tell me why this is bad.\n- This is the opposite of Ryo’s slide. His console was red. My app runs fine.\n- This is my real app, Duet. Repo: github.com/esafirm/devfest-bandung-2026-personal-finance.\n- To my eyes it looks fine. That is the problem: making is one skill, judging is another.\n- [Ryo can jump in and point at what makes a designer raise an eyebrow]",
+    note: "- My position now: “I have something.” Designer, please tell me why this is bad.\n- This is the opposite of Ryo’s slide. His console was red. My app runs fine.\n- To my eyes it looks fine. That is the problem: making is one skill, judging is another.\n- [Ryo can jump in and point at what makes a designer raise an eyebrow]",
   },
   {
     id: "the-problem",
@@ -216,7 +216,7 @@ const baseSlides: Slide[] = [
     kind: "editor",
     speaker: "Esa",
     chapter: "Engineer POV",
-    note: "- I can generate design myself, but honestly I can’t tell if it is good.\n- Being able to make is not the same as understanding.\n- So my wall is the same as Ryo’s, just in a different field. It is not about who matters more.",
+    note: "- I can generate a design, but I can’t tell you if it’s a good one.\n- Being able to make it is not the same as understanding it.\n- Same wall as Ryo’s, different discipline.",
   },
   {
     id: "outputs",
@@ -224,7 +224,7 @@ const baseSlides: Slide[] = [
     kind: "split",
     speaker: "Ryo",
     chapter: "The experiment",
-    note: "- So we ran an experiment. Same brief: a finance app for couples, one shared balance, one shared savings goal.\n- These are our real results, side by side.\n- [don’t score them or say which is better]\n- The quote on screen is where our talk name comes from: Karpathy introduced “vibe coding” on X, 2 Feb 2025.\n- We tried the same idea from two sides.",
+    note: "- So we ran an experiment. Same brief: a finance app for couples, one shared balance, one shared savings goal.\n- These are our real results, side by side.\n- [don’t score them or say which is better]\n- We tried the same idea from two sides.",
   },
   {
     id: "both-hit-a-wall",
@@ -232,7 +232,7 @@ const baseSlides: Slide[] = [
     kind: "split",
     speaker: "Ryo",
     chapter: "The experiment",
-    note: "- AI closed our knowledge gap. Both of us built a real product.\n- Funny thing: errors were not the wall. I just copy-paste the terminal error to the agent and it is fixed.\n- The real wall is judgment (penilaian). I am not sure the fix is correct, safe, and strong enough to scale (dipakai banyak orang). Esa is not sure which design is right.\n- Same wall.",
+    note: "Tapi...\n- Walaupun AI berhasil membantu kita membuat 2 produk ini\n- Funny thing: errors were not the wall. I just copy-paste the terminal error to the agent and it is fixed.\n- The real wall is judgment (penilaian). I am not sure the fix is correct, safe, and strong enough to scale (dipakai banyak orang). Esa is not sure which design is right.\n- THE REAL REAL WALL: Token\n- Same wall.",
   },
   {
     id: "capability",
@@ -240,7 +240,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Esa",
     chapter: "The overlap",
-    note: "- Capability (kemampuan) means I can make it. Expertise (keahlian) means I know whether the result is right.\n- Execution is very cheap now. Screen, code, copy: a few minutes.\n- But judgment (penilaian) is not cheap. Deciding what to build, what is right, and what to throw away still needs years of experience.\n- The cheaper the execution, the more valuable the judgment.\n- [finish the point first, then click]",
+    note: "Jadi apa kesimpulannya?\n- Capability (kemampuan) = “kita bisa membuatnya” ≠ Expertise (keahlian) = “kita tahu ini adalah sesuatu yang tepat”.\n- AI memberikan kita capability, bukan expertise.\n- That’s why eksekusi semakin murah, tapi tidak dengan judgment (penilaian).\n- Deciding what to build, what is right, and what to throw away still needs years of experience.\n- Cheaper execution -> faster iteration -> faster to get wrong. The more valuable the judgment is.",
   },
   {
     id: "at-least-for-now",
@@ -249,7 +249,15 @@ const baseSlides: Slide[] = [
     speaker: "Esa",
     chapter: "The overlap",
     build: true,
-    note: "- [click, Esa’s note appears, with a grin]\n- “At least for now.”\n- AI models keep getting better. Honestly, nobody knows where the line moves next year.\n- [wait for the laugh, then continue]",
+    note: "Mungkin tahun depan statement ini sudah tidak valid dan kita semua sudah digantikan AI",
+  },
+  {
+    id: "thirty-percent",
+    title: "80% is easy now. The 20% is why you matter.",
+    kind: "canvas",
+    speaker: "Esa",
+    chapter: "The overlap",
+    note: "- Balik lagi ke Pareto rule (80:20, ilustrasi aja).\n- 80% bisa dibuat dengan mudah pakai AI — fast, cheap, repeatable.\n- 20% sisanya yang bikin kita tetap bernilai: gimana kita tahu yang dibuat AI itu sudah tepat (taste, judgment, trade-offs).\n- [bridge to next] Tapi tunggu dulu... kita baru bilang 20% expertise itu mahal banget. Kalau user nggak sadar, emang beneran sepenting itu?",
   },
   {
     id: "expertise-matter",
@@ -257,7 +265,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Esa",
     chapter: "The debate",
-    note: "- So… does expertise really still matter?\n- [run it like a casual debate, not a lecture]\n- We said expertise is for judging results. But if the user doesn’t notice a problem, is it really a problem?\n- [ask the audience to raise hands: think of an app that is not perfect but still used a lot]",
+    note: "Tapi kita coba zoom-out terlebih dahulu...\n- Apakah di hari ini sebenarnya kita perlu expertise (keahlian)? Apakah expertise itu penting?\n- Kalau user nggak sadar ada masalah, apakah itu beneran masalah?",
   },
   {
     id: "perf-critique",
@@ -273,7 +281,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo + Esa",
     chapter: "The debate",
-    note: "- [reversed: Ryo to Esa, play the dialog on the slide]\n- Gradient balance card, four pastel tiles, very “fintech template” feel.\n- [only if we both agree Esa’s app really feels like that]",
+    note: "- [reversed: Ryo to Esa, play the dialog on the slide]\n- Gradient balance card, four pastel tiles, very “fintech template” feel.\n- [only if we both agree Esa’s app really feels like that]\n- Nih design-nya AI banget, bagus sih emang tapi nggak ada identity-nya, semua orang bikin yang mirip",
   },
   {
     id: "user-or-ego",
@@ -281,7 +289,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "The debate",
-    note: "- Sometimes a problem itches us as experts only because we can see the flaw. Not because it changes anything for the user.\n- So here is an uncomfortable question: are we solving the user’s problem, or feeding our professional ego (harga diri profesi)?\n- Honestly, we both get caught by this often.",
+    note: "Jadi... apakah kita menyelesaikan permasalahan yang utama, atau hanya menyelesaikan permasalahan profesional kita?\n- Kadang-kadang kita gatel karena menurut kita itu jelek, bukan karena user menilai itu jelek.\n- Dan kita sebagai profesional sering banget terjebak dalam situasi ini.",
   },
   {
     id: "expertise-tool",
@@ -289,7 +297,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "What matters",
-    note: "- [lower the tension]\n- The goal is not the most beautiful screen or the best implementation.\n- The goal is a product that is useful and responsible.\n- Expertise (keahlian) is a tool to get there. Not the finish line.",
+    note: "- Dan dari debat tadi juga, kita sadar satu hal. Kadang kita lupa: expertise itu bukan tujuannya — itu cuma alat.\n- Goal-nya bukan bikin layar paling estetik, atau arsitektur paling over-engineered. Goal-nya tetap sama: produk yang beneran kepake dan aman buat user.\n- [handoff to Esa] Nah, kalau bikinnya udah nggak susah lagi… terus expertise itu bentuknya gimana sekarang? Sa?",
   },
   {
     id: "what-matters",
@@ -297,15 +305,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Esa",
     chapter: "What matters",
-    note: "- Four things we need to know: what to fix, what to leave for now, which risks we must not ignore, and how to balance quality and speed.\n- [slowly, so it sticks]\n- You don’t need to be an expert to start making something. But you need judgment (penilaian) to know what really matters.",
-  },
-  {
-    id: "thirty-percent",
-    title: "What makes the 20% valuable?",
-    kind: "canvas",
-    speaker: "Esa",
-    chapter: "What matters",
-    note: "- Think of Pareto 80:20. It is an example, not a statistic.\n- If AI lets anyone do 80% of another role’s work, what keeps the other 20% expensive?\n- Kent Beck, creator of Extreme Programming, April 2023 after trying ChatGPT: 90% of his skills dropped to $0 in value, but the other 10% got 1000x more leverage (daya ungkit).\n- That 20% is: taste (selera), judgment (penilaian), experience, domain knowledge (pengetahuan bidang), trade-offs, and the instinct to know when something is wrong.",
+    note: "- Empat hal yang perlu kita putusin: apa yang perlu diperbaiki, apa yang bisa dibiarin dulu, risiko mana yang haram di-skip, dan gimana nge-balance kualitas vs kecepatan.\n- [slowly, so it sticks] Buat mulai bikin, nggak harus jadi expert. Tapi buat tahu mana yang penting — dan risiko mana yang nggak boleh lolos — tetap butuh judgment (dan judgment itu datang dari depth).\n- [handoff to Ryo] Biar gampang diinget pas balik kantor besok, kita rangkum jadi 3 rules simpel. Yo, keluarin.",
   },
   {
     id: "petuah",
@@ -313,7 +313,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Petuah Gen Z™",
-    note: "- Three pieces of advice from us.\n- One: crossing roles is fine, cosplaying as an expert (pura-pura jadi ahli) is not.\n- Two: [point at the two redlines] AI adds range (jangkauan) to us. It does not fake depth (kedalaman).\n- Three: when AI says “Done”, check again. [click the toast: generated vs tested vs reviewed. It is an illustration, not a real test runner]\n- Close with Greg Brockman’s quote on X, 16 Feb 2026: taste is the new core skill.",
+    note: "- Kita boleh eksplorasi ke role lain, tapi jangan sampai kita cosplay jadi expert. AI bisa bantu kita menambah range (jangkauan), bukan bikin kita pura-pura tahu (fake depth).\n- Kalau AI bilang “Done”, dicek lagi [click toast: generated ✓, tested ✕, reviewed ✕] — karena yang test dan review tetap manusia lagi buat menyelaraskan dengan requirements yang dibutuhkan.\n- [handoff to Esa] Nah, itu buat hari ini. Tapi ke depannya, nasib role designer sama SWE gimana? Sa?",
   },
   {
     id: "outcomes",
@@ -321,7 +321,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Esa",
     chapter: "Closing",
-    note: "- Three possible outcomes. Again, not a prediction.\n- One: roles stay, but the seats change. Like Jevons paradox (1865): engines got more efficient, yet coal use went up. Cheaper products means more products, so we may need more designers and engineers.\n- Two: designer and SWE merge into a product engineer.\n- Three: roles disappear, because taste, judgment, and domain knowledge can also be trained into AI.\n- [don’t pick one, the answer is on the next slide]",
+    note: "- Tiga kemungkinan ke depan — bukan ramalan ya.\n- Satu: role tetap ada, kursinya yang berubah. Kayak Jevons paradox (1865): makin efisien, justru makin banyak produk yang dibikin, jadi demand bisa tetap tinggi.\n- Dua: designer dan SWE melebur jadi satu — Product Engineer.\n- Tiga: [callback ke “At least for now”] role-nya nggak dibutuhin lagi, karena taste, judgment, dan domain knowledge pelan-pelan bisa dilatih ke AI.\n- [don’t pick one → handoff] Terus dari tiga ini, mana yang bakal kejadian?",
   },
   {
     id: "interesting-part",
@@ -329,7 +329,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo + Esa",
     chapter: "Closing",
-    note: "- So what happens to our roles? Honestly, we don’t know. Maybe that is the interesting part.\n- [point at the three cursors in one file]\n- Next is not Designer vs Engineer. It is Designer + Engineer + AI, working together.",
+    note: "JADIII\n- So what happens to our roles? Honestly, we don’t know. Maybe that is the interesting part.\n- [point at the three cursors in one file]\n- Mungkin selanjutnya itu bukan Designer vs Engineer lagi. It is Designer + Engineer + AI, working together.",
   },
   {
     id: "thank-you",
@@ -337,7 +337,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo + Esa",
     chapter: "Closing",
-    note: "- Before we go: we asked Astra 6.3, effort extra high, to close our talk with a pantun.\n- [read the command, let it “think” for a second]\n- [click]",
+    note: "- [mention pantunnya dibuat AI dulu, jangan klik/tampilin dulu]\n- Sebagai penutup talk kita hari ini, kita tutup dengan pantun yang dibuat oleh Astra 6.3 Extra High yang baru rilis 11 Desember kemarin — soalnya kalau Neon udah pasti bagus yaaaa. Tolong Google jadikan kami brand ambassador!\n- [click to reveal pantun]",
   },
   {
     id: "thank-you-pantun",
@@ -697,24 +697,6 @@ function Bubble({ x, y, children }: { x: number; y: number; children: ReactNode 
   )
 }
 
-/** A FigJam-style poll card for a show of hands (no votes counted on screen). */
-function Poll({ question, options }: { question: string; options: string[] }) {
-  return (
-    <div className="rounded-[0.8cqw] border-[0.08cqw] border-[#E2E2E2] bg-white p-[1.3cqw] font-sans shadow-[0_0.2cqw_1cqw_rgba(0,0,0,0.08)]">
-      <p className="text-[0.8cqw] uppercase tracking-[0.08em] text-[#8A8A8A]">Show of hands</p>
-      <p className="mt-[0.5cqw] text-[1.25cqw] font-semibold leading-[1.3]">{question}</p>
-      <div className="mt-[1cqw] space-y-[0.6cqw]">
-        {options.map((option) => (
-          <div key={option} className="flex items-center justify-between rounded-[0.5cqw] border-[0.08cqw] border-[#E2E2E2] px-[0.9cqw] py-[0.6cqw] text-[1.05cqw]">
-            <span>{option}</span>
-            <span aria-hidden="true">✋</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 /** One comment in a review thread: dark for the code editor, light for the design canvas. */
 function ReviewNote({
   name,
@@ -880,11 +862,12 @@ function SlideContent({
     case "cover":
       return (
         <Canvas page="Cover · DevFest Bandung 2026">
-          <Frame name="Cover" x={6} y={8.5} w={56} h={37}>
-            <div className="flex h-full flex-col justify-between p-[3.6cqw]">
+          <Frame name="Cover" x={5.5} y={8} w={56} h={40.5}>
+            <div className="flex h-full flex-col justify-between p-[3.4cqw]">
               <div>
+                <p className="mb-[1.2cqw] font-sans text-[1.05cqw] font-medium text-[#8A8A8A]">{EVENT}</p>
                 <Selected size="1075 × 362">
-                  <Display size={4.3} className="leading-[1.02]">
+                  <Display size={4.1} className="leading-[1.03]">
                     Engineers Design Now,
                     <br />
                     Designers Code Now,
@@ -892,11 +875,11 @@ function SlideContent({
                     Good Luck
                   </Display>
                 </Selected>
-                <Text size={1.65} className="mt-[2.2cqw] text-[#6B6B6B]">
+                <Text size={1.65} className="mt-[2.8cqw] text-[#6B6B6B]">
                   Somehow, we’re doing each other’s jobs.
                 </Text>
               </div>
-              <div className="flex gap-[3cqw] font-display text-[1.2cqw]">
+              <div className="flex gap-[2.8cqw] font-display text-[1.3cqw]">
                 <span>
                   Ryo <span className="text-[#8A8A8A]">· Designer</span>
                 </span>
@@ -906,44 +889,42 @@ function SlideContent({
               </div>
             </div>
           </Frame>
-          <Window dark title="esa@macbook: ~/talk — nvim cover.tsx" x={55} y={24} w={39} h={21.5} style={{ background: NV.bg }}>
-            <div className="pt-[1.1cqw]">
-              <NvimBuffer
-                size={1.2}
-                current={3}
-                filler={false}
-                lines={[
-                  "<Talk",
-                  "  title={[",
-                  '    "Engineers Design Now,",',
-                  '    "Designers Code Now,",',
-                  '    "Good Luck",',
-                  "  ]}",
-                  '  speakers={["Ryo", "Esa"]}',
-                  '  at="DevFest Bandung 2026"',
-                  "/>",
-                ]}
-              />
+          <Window dark title="esa@macbook: ~/talk — nvim roles.ts" x={58.5} y={16.5} w={36} h={27.5} style={{ background: NV.bg }}>
+            <div className="flex h-full flex-col justify-between">
+              <div className="pt-[1.1cqw]">
+                <NvimBuffer
+                  size={1.15}
+                  current={3}
+                  filler={false}
+                  lines={[
+                    "// roles.ts",
+                    "",
+                    "const ryo = designer({",
+                    '  shipping: "code",',
+                    "})",
+                    "const esa = engineer({",
+                    '  shipping: "ui",',
+                    "})",
+                    "export default [ryo, esa]",
+                  ]}
+                />
+              </div>
+              <div
+                className="flex items-center justify-between border-t px-[1cqw] py-[0.45cqw] font-mono text-[0.78cqw]"
+                style={{ background: NV.bar, borderColor: NV.cursorLine, color: NV.dim }}
+              >
+                <span className="flex items-center gap-[0.6cqw]">
+                  <span className="rounded-[0.2cqw] px-[0.45cqw] py-[0.06cqw] font-semibold" style={{ background: NV.blue, color: NV.bar }}>
+                    NORMAL
+                  </span>
+                  <span>roles.ts</span>
+                </span>
+                <span>typescript · 3:1</span>
+              </div>
             </div>
           </Window>
-          <At x={64} y={8.5} w={30}>
-            <div className="rounded-[0.5cqw] border-[0.1cqw] border-[#0D99FF] bg-white p-[1.2cqw] font-sans shadow-[0_0.3cqw_1.2cqw_rgba(0,0,0,0.08)]">
-              <p className="flex items-center gap-[0.45cqw] text-[0.8cqw] font-semibold text-[#0D99FF]">
-                <svg viewBox="0 0 12 12" className="size-[0.85cqw]" aria-hidden="true">
-                  <path d="M2 2h8v6H6L3.5 10.5V8H2Z" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-                </svg>
-                Annotation · “Design Now, Code Now”
-              </p>
-              <p className="mt-[0.6cqw] text-[1.15cqw] leading-[1.4] text-[#141414]">
-                From <span className="font-semibold">vibe coding</span> (Karpathy, 2025): describe what you want, let AI build it, judge what comes back.
-              </p>
-              <p className="mt-[0.5cqw] text-[1.15cqw] leading-[1.4] text-[#6B6B6B]">
-                We tried it on the whole product. Design and code.
-              </p>
-            </div>
-          </At>
-          <Cursor x={47} y={20} name="Ryo" color={C.ryo} />
-          <Cursor x={84} y={37.5} name="Esa" color={C.esa} />
+          <Cursor x={49.5} y={26.5} name="Esa" color={C.esa} />
+          <Cursor x={82.5} y={27.5} name="Ryo" color={C.ryo} />
         </Canvas>
       )
 
@@ -960,7 +941,7 @@ function SlideContent({
                 <Display size={5.4} className="leading-[0.98]">
                   Design
                   <br />
-                  with taste.
+                  with taste
                 </Display>
                 <div className="mt-[4cqw] flex items-stretch font-sans">
                   <span className="rounded-full border-[0.1cqw] border-[#141414] px-[1.4cqw] py-[0.6cqw] text-[1cqw]">
@@ -1273,7 +1254,7 @@ function SlideContent({
                 </span>
               </Display>
               <Text size={1.25} className="text-[#6B6B6B]">
-                Feels amazing. Until the console speaks in tongues, or it gets slow and nobody knows why.
+                Feels amazing. Until the console speaks in tongues, or it gets slow and nobody notices.
               </Text>
             </div>
           </Frame>
@@ -1503,12 +1484,6 @@ function SlideContent({
           )}
           <Cursor x={21.4} y={45} name="Ryo + AI" color={C.ryo} />
           <Cursor x={76.4} y={45} name="Esa + AI" color={C.esa} />
-          <At x={78} y={10.5} w={18.5}>
-            <Quote size={1.15} by="Andrej Karpathy" source="X, 2 Feb 2025 — the post that named “vibe coding”">
-              There’s a new kind of coding I call ‘vibe coding’, where you fully give in to the vibes,
-              embrace exponentials, and forget that the code even exists.
-            </Quote>
-          </At>
         </>
       )
     }
@@ -1615,11 +1590,8 @@ function SlideContent({
                 even matter?
               </Display>
             </At>
-            <At x={4} y={31.6} w={44}>
+            <At x={4} y={31.6} w={60}>
               <Text size={2}>If users don’t notice, is it really a problem?</Text>
-            </At>
-            <At right={4} y={20.4} w={26}>
-              <Poll question="Does it matter if nobody notices?" options={["Yes, still a problem", "No, ship it"]} />
             </At>
           </Frame>
         </Canvas>
@@ -1815,38 +1787,41 @@ function SlideContent({
       return (
         <Canvas page="The overlap" zoom={false}>
           <Frame name="Pareto · 80:20" x={6} y={8} w={88} h={41}>
-            <At x={4} y={3.4}>
-              <Text size={1.5} className="text-[#6B6B6B]">
-                If everyone can do 80% of everyone else’s job…
-              </Text>
-              <Display size={4.2} className="mt-[0.6cqw]">
-                What makes the 20% valuable?
+            <div className="flex h-full flex-col justify-between p-[3.6cqw_4cqw]">
+              <Display size={3.8} className="leading-[1.04]">
+                <span className="text-[#9A9A9A]">80% is easy now.</span> The 20% is why you matter.
               </Display>
-            </At>
-            <Measure x={68} y={15.6} length={16} label="20%" />
-            <At x={4} y={17.4} w={80}>
-              <div className="flex h-[3.4cqw] overflow-hidden rounded-[0.5cqw] border-[0.12cqw] border-[#141414]">
-                <div className="flex w-[80%] items-center bg-[#141414] px-[1.2cqw] font-sans text-[1.05cqw] text-white">
-                  80% · generated in seconds
+              <div className="mt-[2.6cqw] mb-[1.2cqw] grid flex-1 grid-cols-[1.05fr_1fr] gap-[3cqw]">
+                <div className="flex flex-col justify-between rounded-[0.6cqw] bg-[#F5F5F5] p-[2.6cqw_2.8cqw]">
+                  <div>
+                    <Display size={6.8} className="leading-[0.95] text-[#9A9A9A]">
+                      80%
+                    </Display>
+                    <Display size={2.1} className="mt-[1.4cqw] text-[#555555]">
+                      Build it with AI.
+                    </Display>
+                  </div>
+                  <Text size={1.3} className="text-[#8A8A8A]">
+                    Capability · fast, cheap, repeatable
+                  </Text>
                 </div>
-                <div className="flex-1 bg-[repeating-linear-gradient(135deg,#fff_0_0.5cqw,#F0F0F0_0.5cqw_1cqw)]" />
+                <Selected size="The valuable part" className="!block h-full w-full">
+                  <div className="flex h-full flex-col justify-between bg-white p-[2.6cqw_2.8cqw]">
+                    <div>
+                      <Display size={6.8} className="leading-[0.95]">
+                        20%
+                      </Display>
+                      <Display size={2.1} className="mt-[1.4cqw]">
+                        Know if it’s right.
+                      </Display>
+                    </div>
+                    <Text size={1.3} className="text-[#6B6B6B]">
+                      Taste · Judgment · Trade-offs
+                    </Text>
+                  </div>
+                </Selected>
               </div>
-            </At>
-            <At x={4} y={24.2} w={50}>
-              <Quote size={1.55} by="Kent Beck" source="creator of Extreme Programming · “90% of My Skills Are Now Worth $0”, 19 Apr 2023">
-                The value of 90% of my skills just dropped to $0. The leverage for the remaining 10% went up 1000x.
-              </Quote>
-            </At>
-            <At x={60} y={23.2} w={24}>
-              <Display size={2.9} className="leading-[1.1]">
-                Taste.
-                <br />
-                Judgment.
-              </Display>
-              <Text size={1.2} className="mt-[1cqw] text-[#6B6B6B]">
-                Experience. Domain knowledge. Understanding trade-offs. Knowing when something is wrong.
-              </Text>
-            </At>
+            </div>
           </Frame>
         </Canvas>
       )
@@ -2138,33 +2113,6 @@ function Capability() {
         </div>
       </Frame>
     </Canvas>
-  )
-}
-
-/** A quote from a real person, styled like a pinned comment on the canvas. */
-function Quote({
-  by,
-  source,
-  size = 1.6,
-  children,
-}: {
-  by: string
-  source: string
-  size?: number
-  children: ReactNode
-}) {
-  return (
-    <figure className="rounded-[0.9cqw] rounded-bl-[0.2cqw] bg-white px-[1.4cqw] py-[1.1cqw] shadow-[0_0.2cqw_1.2cqw_rgba(0,0,0,0.14),0_0_0_0.06cqw_rgba(0,0,0,0.07)]">
-      <blockquote
-        className="font-display font-medium leading-[1.32] tracking-[-0.01em] text-[#141414]"
-        style={{ fontSize: cq(size) }}
-      >
-        “{children}”
-      </blockquote>
-      <figcaption className="mt-[0.7cqw] font-sans text-[0.8cqw] leading-[1.4] text-[#6B6B6B]">
-        <span className="font-semibold text-[#141414]">{by}</span> · {source}
-      </figcaption>
-    </figure>
   )
 }
 
@@ -2500,11 +2448,6 @@ function Petuah({ preview }: { preview: boolean }) {
             )}
             <span className="text-[0.9cqw] text-[#8AB4F8]">{checked ? "Hide" : "Check"}</span>
           </Toast>
-          <div className="mt-[1.5cqw]">
-            <Quote size={1.5} by="Greg Brockman" source="OpenAI co-founder · X, 16 Feb 2026">
-              Taste is a new core skill.
-            </Quote>
-          </div>
         </At>
       </Frame>
       <Cursor x={89.2} y={35.2} name="AI" color={C.ai} />
