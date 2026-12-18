@@ -40,6 +40,11 @@
 @utility build-pop { animation: build-pop 620ms cubic-bezier(0.2, 0.9, 0.25, 1) 80ms both; }
 @utility build-pop-late { animation: build-dim 300ms ease-out 520ms both; }
 @utility build-dim { animation: build-dim 420ms ease-out both; }
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(0.6cqw); }
+  to { opacity: 1; transform: none; }
+}
+@utility line-in { animation: line-in 380ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
 @keyframes strike-draw {
   from { stroke-dashoffset: 100; }
   to { stroke-dashoffset: 0; }
@@ -47,5 +52,5 @@
 @utility strike-draw { stroke-dasharray: 100; animation: strike-draw 480ms cubic-bezier(0.6, 0, 0.3, 1) 120ms both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide-enter, .caret, .build-pop, .build-pop-late, .build-dim, .strike-draw { animation: none; }
+  .slide-enter, .caret, .build-pop, .build-pop-late, .build-dim, .strike-draw, .line-in { animation: none; }
 }

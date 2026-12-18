@@ -127,7 +127,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Opening",
-    note: "- Before: a straight line. Designer makes it, hands it to the engineer, done.\n- Now, with AI, both of us can touch design and code. The line starts to cross.\n- Our roles overlap. So what now?",
+    note: "- Before: a relay. Designer makes it, hands it to the engineer, done.\n- Then AI happened. Now both of us can touch design and code.\n- So the work becomes one loop, not a relay: problem, design, build, ship, learn, and again.\n- That loop is product engineering (rekayasa produk): owning the product end to end, not just your part.\n- Both of us can now run the whole loop. So what does that change for us?",
   },
   {
     id: "feeling",
@@ -192,7 +192,7 @@ const baseSlides: Slide[] = [
     kind: "editor",
     speaker: "Esa",
     chapter: "Engineer POV",
-    note: "- Before, when I needed design, I was blocked waiting for a designer. Now? Just prompt.\n- [read the two prompts out loud: the second one is silly, AI still says “done”]\n- AI gives me access to design: UI exploration, fast prototypes. But not design judgment (penilaian desain).\n- That is why the last line says: designers are still needed.",
+    note: "- Before, when I needed design, I was blocked waiting for a designer. Now? Just prompt.\n- [point at the two prompts] Look how a designer prompts: “the gap is too far, make it 16, padding 24”. Exact.\n- And how I prompt: “shadcn, responsive, dark mode”. Exact too, but about code, not about how it looks.\n- AI says done to both. It gives me access to design: UI exploration, fast prototypes. But not design judgment (penilaian desain).\n- That is why the last line says: designers are still needed.",
   },
   {
     id: "i-have-something",
@@ -337,6 +337,15 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo + Esa",
     chapter: "Closing",
+    note: "- Before we go: we asked Astra 6.3, effort extra high, to close our talk with a pantun.\n- [read the command, let it “think” for a second]\n- [click]",
+  },
+  {
+    id: "thank-you-pantun",
+    title: "Thank you.",
+    kind: "canvas",
+    speaker: "Ryo + Esa",
+    chapter: "Closing",
+    build: true,
     note: `${pantunNotes.map((line) => `- ${line}`).join("\n")}\n- [wait for the laugh]\n- Thank you, everyone! Now we open Q&A.`,
   },
 ]
@@ -1045,15 +1054,15 @@ function SlideContent({
                 ))}
               </div>
             </At>
-            <At x={4} y={9}>
-              <Display size={5.6}>Then AI happened.</Display>
+            <At x={4} y={8.6}>
+              <Display size={5.2}>Then AI happened.</Display>
             </At>
-            <At x={4} y={19.5}>
-              <Handoff />
+            <At x={4} y={17.6}>
+              <ProductLoop />
             </At>
-            <At x={4} y={33.5}>
+            <At x={4} y={34.4}>
               <Text size={1.45} className="text-[#6B6B6B]">
-                The roles are starting to overlap. So… what now?
+                Both of us can now run the whole loop. <span className="text-[#141414]">That’s product engineering.</span>
               </Text>
             </At>
           </Frame>
@@ -1346,16 +1355,18 @@ function SlideContent({
           status={{ mode: "NORMAL", branch: "main", file: "engineer-pov.md", right: ["markdown", "1:1"] }}
           focus="split"
           split={
-            <div className="font-mono text-[1.85cqw] leading-[1.7]">
-              <p><NvPrompt cwd="~/esa">agent "make me a dashboard UI"</NvPrompt></p>
-              <p style={{ color: NV.green }}>✓ Dashboard.tsx created</p>
-              <p><NvPrompt cwd="~/esa">agent "clean. modern. minimal. but make it pop"</NvPrompt></p>
-              <p style={{ color: NV.green }}>✓ done. it pops, minimally 🎉</p>
+            <div className="font-mono text-[1.5cqw] leading-[1.6]">
+              <p style={{ color: NV.dim }}># a designer’s prompt</p>
+              <p><NvPrompt cwd="~/ryo">agent "the gap between the cards is too far. make it 16px, padding 24px"</NvPrompt></p>
+              <p style={{ color: NV.green }}>✓ Home.tsx updated · gap 16px · padding 24px</p>
+              <p className="mt-[0.9cqw]" style={{ color: NV.dim }}># an engineer’s prompt</p>
+              <p><NvPrompt cwd="~/esa">agent "build the dashboard with shadcn. responsive, dark mode"</NvPrompt></p>
+              <p style={{ color: NV.green }}>✓ Dashboard.tsx created · 14 components</p>
               <p style={{ color: NV.yellow }}>⚠ peer designer@"*" is still required</p>
             </div>
           }
-          splitStatus={{ mode: "TERMINAL", file: "term://~/esa//zsh", right: ["zsh", "5:1"] }}
-          splitHeight={23}
+          splitStatus={{ mode: "TERMINAL", file: "term://~/esa//zsh", right: ["zsh", "7:1"] }}
+          splitHeight={25}
           cmdline={<span className="font-semibold">-- TERMINAL --</span>}
         >
           <div className="pt-[1.2cqw]">
@@ -1910,51 +1921,8 @@ function SlideContent({
       )
 
     case "thank-you":
-      return (
-        <Canvas page="Closing" zoom={false}>
-          <Frame name="Thank you" x={6} y={8} w={56} h={41}>
-            <div className="flex h-full flex-col justify-between p-[3.6cqw]">
-              <Display size={9.6} className="leading-[0.95]">
-                Thank
-                <br />
-                you.
-              </Display>
-              <div className="flex gap-[3cqw] font-display text-[1.25cqw]">
-                <span>
-                  Ryo <span className="text-[#8A8A8A]">· Designer</span>
-                </span>
-                <span>
-                  Esa <span className="text-[#8A8A8A]">· Engineer</span>
-                </span>
-              </div>
-            </div>
-          </Frame>
-          <Window dark title="zsh — devfest" x={43} y={12} w={51} h={33}>
-            <div className="p-[2cqw]">
-              <Terminal
-                size={2}
-                lines={[
-                  <Prompt cwd="~/devfest">cat pantun.txt</Prompt>,
-                  "",
-                  ...pantun.map(([name, line]) => (
-                    <span lang="id" className="text-[#F5F5F5]">
-                      <span className="font-semibold" style={{ color: speakerColor[name] }}>{name}</span>
-                      {"  "}{line}
-                    </span>
-                  )),
-                  <span className="text-[1.35cqw] text-[#ADADAD]"># Slide generated by Astra 6.3 (Extra High)</span>,
-                  <span>
-                    <Prompt cwd="~/devfest">questions?</Prompt>
-                    <Caret color="#E5E5E5" />
-                  </span>,
-                ]}
-              />
-            </div>
-          </Window>
-          <Cursor x={37.5} y={17.5} name="Ryo" color={C.ryo} />
-          <Cursor x={29} y={30.5} name="Esa" color={C.esa} />
-        </Canvas>
-      )
+    case "thank-you-pantun":
+      return <ThankYou pantunShown={slides[index].id === "thank-you-pantun"} preview={preview} />
 
     default:
       return null
@@ -1962,6 +1930,68 @@ function SlideContent({
 }
 
 /* ----------------------------------------------------------- slide helpers */
+
+/** Closing: Astra 6.3 is asked for a pantun first; on the next click the pantun comes in. */
+function ThankYou({ pantunShown, preview }: { pantunShown: boolean; preview: boolean }) {
+  const line = (at: number) =>
+    preview ? {} : { className: "line-in inline-block", style: { animationDelay: `${300 + at * 550}ms` } }
+  return (
+    <Canvas page="Closing" zoom={false}>
+      <Frame name="Thank you" x={6} y={8} w={56} h={41}>
+        <div className="flex h-full flex-col justify-between p-[3.6cqw]">
+          <Display size={9.6} className="leading-[0.95]">
+            Thank
+            <br />
+            you.
+          </Display>
+          <div className="flex gap-[3cqw] font-display text-[1.25cqw]">
+            <span>
+              Ryo <span className="text-[#8A8A8A]">· Designer</span>
+            </span>
+            <span>
+              Esa <span className="text-[#8A8A8A]">· Engineer</span>
+            </span>
+          </div>
+        </div>
+      </Frame>
+      <Window dark title="zsh — devfest" x={43} y={12} w={51} h={33}>
+        <div className="p-[2cqw]">
+          <Terminal
+            size={1.8}
+            lines={[
+              <Prompt cwd="~/devfest">agent "close with a pantun"</Prompt>,
+              <span className="text-[#ADADAD]">  model: Astra 6.3 · effort: extra high</span>,
+              pantunShown ? (
+                <span style={{ color: ok }}>✓ done. thought really hard.</span>
+              ) : (
+                <span className="text-[#ADADAD]">
+                  ✻ Thinking…
+                  <Caret color="#ADADAD" />
+                </span>
+              ),
+              ...(pantunShown
+                ? [
+                    ...pantun.map(([name, text], at) => (
+                      <span lang="id" {...line(at)}>
+                        <span className="font-semibold" style={{ color: speakerColor[name] }}>{name}</span>
+                        <span className="text-[#F5F5F5]">{"  "}{text}</span>
+                      </span>
+                    )),
+                    <span {...line(pantun.length)}>
+                      <Prompt cwd="~/devfest">questions?</Prompt>
+                      <Caret color="#E5E5E5" />
+                    </span>,
+                  ]
+                : []),
+            ]}
+          />
+        </div>
+      </Window>
+      <Cursor x={37.5} y={17.5} name="Ryo" color={C.ryo} />
+      <Cursor x={29} y={30.5} name="Esa" color={C.esa} />
+    </Canvas>
+  )
+}
 
 function FloatingNote({ preview, centered = false, children }: { preview: boolean; centered?: boolean; children: ReactNode }) {
   return (
@@ -2444,35 +2474,62 @@ function Outcomes() {
   )
 }
 
-function Handoff() {
-  // Two people + AI, each now reaching both design and implementation.
-  const node =
-    "absolute flex h-[3.4cqw] items-center rounded-[0.5cqw] px-[1.2cqw] font-display text-[1.7cqw]"
+/** "Then AI happened.": the product engineering loop, and both of us running all of it. */
+function ProductLoop() {
+  const stages = ["Problem", "Design", "Build", "Ship", "Learn"]
+  const w = 13.2
+  const gap = 3.5
+  const x = (at: number) => at * (w + gap)
+  const lanes: [string, string][] = [
+    ["Ryo + AI", C.ryo],
+    ["Esa + AI", C.esa],
+  ]
   return (
-    <div className="relative h-[10.2cqw] w-[62cqw]">
-      <svg viewBox="0 0 62 10.2" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-        {[
-          [1.7, 1.7],
-          [1.7, 8.5],
-          [8.5, 1.7],
-          [8.5, 8.5],
-        ].map(([from, to], at) => (
-          <g key={at}>
-            <path
-              d={`M17.5 ${from} C29 ${from} 29 ${to} 40.5 ${to}`}
-              fill="none"
-              stroke={C.select}
-              strokeWidth="0.14"
-            />
-            <circle cx="17.5" cy={from} r="0.32" fill="#fff" stroke={C.select} strokeWidth="0.14" />
-            <path d={`M39.9 ${to - 0.45} L40.6 ${to} L39.9 ${to + 0.45}`} fill="none" stroke={C.select} strokeWidth="0.14" />
-          </g>
-        ))}
+    <div className="relative h-[14.6cqw] w-[80cqw] font-sans">
+      <svg viewBox="0 0 80 14.6" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+        <path d="M0 1.2 V0.7 H80 V1.2" fill="none" stroke={C.select} strokeWidth="0.1" />
+        {stages.slice(1).map((_, at) => {
+          const from = x(at) + w + 0.5
+          const to = x(at + 1) - 0.5
+          return (
+            <g key={at} stroke="#141414" strokeWidth="0.14" fill="none">
+              <path d={`M${from} 4.1 H${to}`} />
+              <path d={`M${to - 0.6} 3.65 L${to} 4.1 L${to - 0.6} 4.55`} />
+            </g>
+          )
+        })}
+        <path
+          d={`M${x(4) + w / 2} 6 V7.1 Q${x(4) + w / 2} 7.7 ${x(4) + w / 2 - 0.6} 7.7 H${w / 2 + 0.6} Q${w / 2} 7.7 ${w / 2} 7.1 V6.2`}
+          fill="none"
+          stroke={C.select}
+          strokeWidth="0.14"
+          strokeDasharray="0.5 0.35"
+        />
+        <path d={`M${w / 2 - 0.45} 6.75 L${w / 2} 6.15 L${w / 2 + 0.45} 6.75`} fill="none" stroke={C.select} strokeWidth="0.14" />
       </svg>
-      <span className={`${node} left-0 top-0 w-[17.5cqw] border-[0.1cqw] border-[#141414]`}>Designer + AI</span>
-      <span className={`${node} left-0 top-[6.8cqw] w-[17.5cqw] border-[0.1cqw] border-[#141414]`}>Engineer + AI</span>
-      <span className={`${node} left-[40.8cqw] top-0 bg-[#141414] text-white`}>Design</span>
-      <span className={`${node} left-[40.8cqw] top-[6.8cqw] bg-[#141414] text-white`}>Implementation</span>
+      <span className="absolute left-0 top-[-1.3cqw] bg-white pr-[0.6cqw] text-[1.05cqw] font-semibold text-[#0D99FF]">Product engineering</span>
+      {stages.map((stage, at) => (
+        <span
+          key={stage}
+          className="absolute flex h-[3.8cqw] items-center justify-center rounded-[0.5cqw] bg-[#141414] font-display text-[1.6cqw] text-white"
+          style={{ left: cq(x(at)), top: cq(2.2), width: cq(w) }}
+        >
+          {stage}
+        </span>
+      ))}
+      <span className="absolute left-1/2 top-[7.05cqw] -translate-x-1/2 bg-white px-[0.6cqw] font-mono text-[0.95cqw] text-[#0D99FF]">
+        and again
+      </span>
+      {lanes.map(([name, color], at) => (
+        <span
+          key={name}
+          className="absolute left-0 flex h-[2.1cqw] w-full items-center justify-between rounded-[0.3cqw] border-l-[0.3cqw] px-[1cqw] text-[1.05cqw]"
+          style={{ top: cq(9.4 + at * 2.7), borderColor: color, background: `${color}1F` }}
+        >
+          <span className="font-semibold text-[#141414]">{name}</span>
+          <span className="text-[#6B6B6B]">end to end</span>
+        </span>
+      ))}
     </div>
   )
 }

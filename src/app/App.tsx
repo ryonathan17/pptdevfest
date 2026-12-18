@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react"
+import { useOfflineStatus } from "./offline"
 import {
   EVENT,
   Icon,
@@ -94,6 +95,7 @@ function Deck() {
   const shell = useSlideComments(index, go, slideEl)
   const review = useReview(!inArtifact, fullscreen)
   const newerBuild = useNewerBuild()
+  const offline = useOfflineStatus()
   const [draft, setDraft] = useState<Draft>(null)
   const [activeThread, setActiveThread] = useState<string | null>(null)
   const [showResolved, setShowResolved] = useState(false)
@@ -389,16 +391,32 @@ function Deck() {
       )}
       {!fullscreen && (
         <header className="flex h-[60px] shrink-0 items-center justify-between border-b border-white/[0.07] px-5 sm:px-8">
-          <button
-            onClick={() => go(0)}
-            aria-label="Go to title slide"
-            className="flex items-baseline gap-3 text-left"
-          >
-            <span className="text-[13px] font-semibold">Vibe Product Engineering</span>
-            <span className="hidden text-xs text-[#8A8A8A] sm:inline">
-              {EVENT} · {TALK_MINUTES} min
-            </span>
-          </button>
+          <div className="flex items-baseline gap-3">
+            <button
+              onClick={() => go(0)}
+              aria-label="Go to title slide"
+              className="flex items-baseline gap-3 text-left"
+            >
+              <span className="text-[13px] font-semibold">Vibe Product Engineering</span>
+              <span className="hidden text-xs text-[#8A8A8A] sm:inline">
+                {EVENT} · {TALK_MINUTES} min
+              </span>
+            </button>
+            {offline && (
+              <span
+                role="status"
+                title={
+                  offline === "offline"
+                    ? "No connection. You're presenting from the copy saved on this device."
+                    : "Saved on this device: the deck opens and presents without internet."
+                }
+                className="hidden items-center gap-1.5 text-xs text-[#8A8A8A] sm:inline-flex"
+              >
+                <span className={`size-1.5 rounded-full ${offline === "offline" ? "bg-[#F5A524]" : "bg-[#14AE5C]"}`} />
+                {offline === "offline" ? "Offline · saved copy" : "Available offline"}
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-2">
             {canCanvas && (
               <button

@@ -2,6 +2,8 @@ import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
+import fs from 'node:fs'
+import { createHash } from 'node:crypto'
 
 import siteConfiguration from './.figma/make/site.json'
 
@@ -24,6 +26,7 @@ react(),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
+      offlineServiceWorker(),
     ],
     resolve: {
       alias: {
@@ -383,6 +386,44 @@ function figmaMakeKitPlugin(options: { storiesGlob: string | string[] }): Plugin
           next(err as Error)
         }
       })
+    },
+  }
+}
+
+/**
+ * Writes dist/sw.js: a service worker that keeps an offline copy of the whole deck
+ * (every built file, plus the API data it reads), like Google Slides offline.
+ * Only for the real site build (base "/"), not the claude.ai preview copy.
+ */
+function offlineServiceWorker(): Plugin {
+  let outDir = ''
+  let base = '/'
+  return {
+    name: 'vpe-offline-service-worker',
+    apply: 'build',
+    configResolved(config) {
+      outDir = path.resolve(config.root, config.build.outDir)
+      base = config.base
+    },
+    closeBundle() {
+      if (base !== '/' || process.env.VITE_CANVAS_LOCAL === '1') return
+      const files: string[] = []
+      const walk = (dir: string) => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name)
+          if (entry.isDirectory()) walk(full)
+          else files.push('/' + path.relative(outDir, full).split(path.sep).join('/'))
+        }
+      }
+      walk(outDir)
+      const precache = [
+        '/',
+        ...files.filter((file) => file !== '/sw.js' && file !== '/index.html' && file !== '/robots.txt' && !file.endsWith('.map')).sort(),
+      ]
+      const version = createHash('sha256').update(precache.join('\n')).digest('hex').slice(0, 12)
+      const template = fs.readFileSync(path.resolve(__dirname, 'sw.template.js'), 'utf8')
+      const source = template.replace('__VERSION__', version).replace('__PRECACHE__', JSON.stringify(precache, null, 2))
+      fs.writeFileSync(path.join(outDir, 'sw.js'), source)
     },
   }
 }
