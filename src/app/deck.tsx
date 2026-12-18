@@ -148,11 +148,11 @@ const baseSlides: Slide[] = [
   },
   {
     id: "designer-prompt",
-    title: "A designer’s prompt.",
+    title: "A designer’s first prompt.",
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Designer POV",
-    note: "- [the design comes first] This is the home screen of the app I built, Tabungan. In this version the balance sits too high: 20 points under the header, and almost 400 empty points below it. [point at the red lines]\n- So the prompt: context first (the design file, the brand guide, notes from user interviews), then exact words: center it in the free space, same gap above and below, keep it the hero.\n- [the result comes in] That is the real screen I shipped: 201 above, 200 below. Exact words, exact result. Those words come from design knowledge.\n- If building a product is this easy, where is the designer’s advantage?",
+    note: "- This is how I start a project, like Tabungan, the money app I built for Listi and me.\n- Day one, context first: the brief, the brand guide, notes from user interviews.\n- Then the first prompt, in exact words: one hero number, centered. Which way to swipe for what. The savings card, the big plus. One green accent, the font.\n- [the result comes in] That is the real screen I shipped. “Centered” is exact: 201 above, 200 below.\n- Those words come from design knowledge. AI follows them, it doesn’t invent them.\n- If building a product is this easy, where is the designer’s advantage?",
   },
   {
     id: "starting-advantage",
@@ -1915,28 +1915,25 @@ function SlideContent({
 
 /* ----------------------------------------------------------- slide helpers */
 
-/** Slide "A designer’s prompt.": Ryo's real app first (balance too high), then the prompt, then the screen he shipped. */
+/** Slide "A designer’s first prompt.": day-one context and prompt for Tabungan, then the real screen Ryo shipped. */
 function DesignerPrompt({ preview }: { preview: boolean }) {
   const pop = (delay: number) => (preview ? {} : { className: "build-pop", style: { animationDelay: `${delay}ms` } })
   const files: [string, string, string][] = [
-    ["FIG", "tabungan-home.fig", "#A259FF"],
+    ["MD", "brief.md", "#6B6B6B"],
     ["PDF", "brand-guide.pdf", "#F24822"],
     ["MD", "user-interviews.md", "#6B6B6B"],
   ]
-  const arrow = (x: number) => (
-    <span className="absolute font-sans text-[2cqw] text-[#B5B5B5]" style={{ left: cq(x), top: cq(25.6) }}>
-      →
-    </span>
-  )
   return (
     <Canvas page="Designer POV · Ryo" zoom={false}>
-      <Frame name="Tabungan · Home — before" x={4.5} y={7} w={19.6} h={42.6}>
-        <Shot name="home-before" gaps={[[11.75, 14.04, "20", 66], [28.87, 72.5, "381"]]} />
-      </Frame>
-      {arrow(25.4)}
-      <div className="absolute" style={{ left: cq(29.6), top: cq(11.4), width: cq(41) }}>
-        <div {...pop(450)}>
-          <div className="rounded-[1cqw] bg-white p-[1.4cqw] font-sans text-[#141414] shadow-[0_1cqw_2.6cqw_rgba(0,0,0,0.14),0_0_0_0.06cqw_rgba(0,0,0,0.08)]">
+      <At x={6} y={7.4} w={50}>
+        <p className="font-sans text-[1.1cqw] text-[#0D99FF]">Day one · Tabungan</p>
+        <Display size={3.4} className="mt-[0.3cqw] leading-[1.05]">
+          A designer’s first prompt.
+        </Display>
+      </At>
+      <div className="absolute" style={{ left: cq(6), top: cq(16.4), width: cq(54) }}>
+        <div {...pop(350)}>
+          <div className="rounded-[1cqw] bg-white p-[1.5cqw] font-sans text-[#141414] shadow-[0_1cqw_2.6cqw_rgba(0,0,0,0.14),0_0_0_0.06cqw_rgba(0,0,0,0.08)]">
             <p className="text-[0.78cqw] font-semibold uppercase tracking-[0.08em] text-[#8A8A8A]">Context</p>
             <div className="mt-[0.6cqw] flex flex-wrap gap-[0.6cqw]">
               {files.map(([kind, name, color]) => (
@@ -1952,9 +1949,11 @@ function DesignerPrompt({ preview }: { preview: boolean }) {
               ))}
             </div>
             <p className="mt-[1.2cqw] text-[0.78cqw] font-semibold uppercase tracking-[0.08em] text-[#8A8A8A]">Prompt</p>
-            <p className="mt-[0.4cqw] text-[1.5cqw] leading-[1.4]">
-              The balance sits too high, and the gap under it is way too far. Center it in the free space:{" "}
-              <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">same gap above and below</span>. Keep it the hero.
+            <p className="mt-[0.4cqw] text-[1.32cqw] leading-[1.45]">
+              Home screen for a money app for couples. One hero number: our total balance,{" "}
+              <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">centered in the free space</span>, with this month’s change in a small pill. Swipe the number to
+              log money: <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">down out, up in, left QRIS, right transfer</span>. Savings goal card at the bottom,
+              tab bar with a big + in the middle. Off-white, <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">one green accent</span>, Plus Jakarta Sans.
             </p>
             <div className="mt-[1.2cqw] flex items-center justify-between">
               <span className="rounded-full border-[0.08cqw] border-[#DADADA] px-[0.8cqw] py-[0.3cqw] text-[0.8cqw] text-[#6B6B6B]">+ Add context</span>
@@ -1967,14 +1966,16 @@ function DesignerPrompt({ preview }: { preview: boolean }) {
           </div>
         </div>
       </div>
-      {arrow(72.4)}
+      <span className="absolute font-sans text-[2cqw] text-[#B5B5B5]" style={{ left: cq(63.4), top: cq(26.4) }}>
+        →
+      </span>
       <div {...pop(1250)}>
-        <Frame name="Tabungan · Home — shipped" x={75.9} y={7} w={19.6} h={42.6} selected>
+        <Frame name="Tabungan · Home — shipped" x={70} y={7} w={19.6} h={42.6} selected>
           <Shot name="home-after" gaps={[[11.75, 34.78, "201"], [49.62, 72.5, "200"]]} />
         </Frame>
       </div>
       <div className={preview ? "" : "build-pop-late"} style={preview ? undefined : { animationDelay: "1900ms" }}>
-        <Cursor x={50} y={38.4} name="Ryo" color={C.ryo} chat="Context first. Then exact words." />
+        <Cursor x={36} y={45.4} name="Ryo" color={C.ryo} chat="Context first. Then exact words." />
       </div>
     </Canvas>
   )
