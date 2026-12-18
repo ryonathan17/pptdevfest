@@ -793,8 +793,9 @@ const INTROS: Record<string, { name: string; kicker: string; photo: string; colo
     onWhite: true,
     roles: [
       { org: "ND Studio Asia", logo: "nd-studio", mark: true, height: 2.3, role: "UI/UX Designer" },
+      { org: "kapanaja.id", logo: "kapanaja", height: 2.9, role: "Product Designer", activity: "Online booking for schedule-based businesses" },
       { org: "Riung Connect", logo: "riung-connect", height: 1.9, role: "Co-founder & Lead Creative", activity: "Ngariung for connecting people, Bandung" },
-      { org: "Find ur Spark", logo: "find-ur-spark", height: 4.2, role: "Co-founder", activity: "Fun activities community, Bandung" },
+      { org: "Find ur Spark", logo: "find-ur-spark", height: 3.6, role: "Co-founder", activity: "Fun activities community, Bandung" },
     ],
   },
   "hi-esa": {
@@ -813,6 +814,8 @@ const INTROS: Record<string, { name: string; kicker: string; photo: string; colo
 function Intro({ id }: { id: string }) {
   const intro = INTROS[id]
   const photo = asset(PEOPLE, intro.photo)
+  // Four affiliations need tighter rows to fit the frame.
+  const compact = intro.roles.length > 3
   return (
     <Canvas page="Opening" zoom={false}>
       <Frame name={`Hi, I’m ${intro.name}.`} x={6} y={8} w={88} h={41}>
@@ -824,13 +827,13 @@ function Intro({ id }: { id: string }) {
             Hi, I’m {intro.name}.
           </Display>
         </At>
-        <At x={4} y={17.2} w={44}>
-          <div className="space-y-[1.5cqw] font-sans">
+        <At x={4} y={compact ? 15.8 : 17.2} w={44}>
+          <div className={`${compact ? "space-y-[1.15cqw]" : "space-y-[1.5cqw]"} font-sans`}>
             {intro.roles.map((item) => {
               const file = asset(LOGOS, item.logo)
               return (
-                <div key={item.org} className="flex items-center gap-[2cqw] border-t-[0.08cqw] border-[#E6E6E6] pt-[1.5cqw]">
-                  <span className={`flex w-[13cqw] shrink-0 items-center gap-[0.7cqw] ${id === "hi-esa" ? "h-[5.2cqw]" : "h-[3.8cqw]"}`}>
+                <div key={item.org} className={`flex items-center gap-[2cqw] border-t-[0.08cqw] border-[#E6E6E6] ${compact ? "pt-[1.15cqw]" : "pt-[1.5cqw]"}`}>
+                  <span className={`flex w-[13cqw] shrink-0 items-center gap-[0.7cqw] ${id === "hi-esa" ? "h-[5.2cqw]" : compact ? "h-[3.6cqw]" : "h-[3.8cqw]"}`}>
                     {file && <img src={file} alt={item.mark ? "" : item.org} className="w-auto max-w-full object-contain object-left" style={{ height: cq(item.height ?? 2.4) }} />}
                     {(!file || item.mark) && <span className="whitespace-nowrap text-[1.3cqw] font-semibold tracking-[-0.01em]">{item.org}</span>}
                   </span>
