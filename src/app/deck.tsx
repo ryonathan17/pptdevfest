@@ -135,7 +135,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Designer POV",
-    note: "- [point at the three frame versions]\n- Design is a series of decisions.\n- And I usually start with… the feeling.\n- [click for the joke]",
+    note: "- [tunjuk tiga versi frame-nya: v1, v2, v3 final]\n- Ini tempat aku biasa “tinggal”: file desain.\n- Desain itu rangkaian keputusan. Satu frame bisa ganti versi berkali-kali.\n- Dan biasanya aku mulai dari… feeling.\n- [klik buat punchline]",
   },
   {
     id: "feeling-prompt",
@@ -144,7 +144,7 @@ const baseSlides: Slide[] = [
     speaker: "Ryo",
     chapter: "Designer POV",
     build: true,
-    note: "- “I start with the context and the prompt.”\n- If building a product is this easy, where is the designer’s advantage?",
+    note: "- [“the feeling” dicoret, kertas baru muncul]\n- Sekarang? Aku mulai dari context dan prompt.\n- [jeda, tunggu ketawa]\n- Contohnya kayak gini.",
   },
   {
     id: "designer-prompt",
@@ -152,7 +152,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Designer POV",
-    note: "- This is how I start a project, like Tabungan, the money app I built for Listi and me.\n- Day one, context first: the brief, the brand guide, notes from user interviews.\n- Then the first prompt, in exact words: one hero number, centered. Which way to swipe for what. The savings card, the big plus. One green accent, the font.\n- [the result comes in] That is the real screen I shipped. “Centered” is exact: 201 above, 200 below.\n- Those words come from design knowledge. AI follows them, it doesn’t invent them.\n- If building a product is this easy, where is the designer’s advantage?",
+    note: "- Ini hari pertama aku bikin Tabungan, app keuangan buat aku dan Listi.\n- Context dulu: brief, brand guide, catatan dari user interview.\n- Baru prompt pertama, pakai kata-kata yang persis: [tunjuk yang di-highlight] angka saldo di tengah ruang kosong, arah swipe (bawah keluar, atas masuk, kiri QRIS, kanan transfer), satu aksen hijau.\n- [tunjuk layar kanan] Ini layar yang beneran aku ship. “Di tengah” itu persis: 201 di atas, 200 di bawah.\n- Kata-kata itu datang dari ilmu desain. AI cuma ngikutin, bukan yang nemuin.\n- Nah, kalau bikin produk udah segampang ini… [klik]",
   },
   {
     id: "starting-advantage",
