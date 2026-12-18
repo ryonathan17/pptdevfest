@@ -397,7 +397,7 @@ function Deck() {
               aria-label="Go to title slide"
               className="flex items-baseline gap-3 text-left"
             >
-              <span className="text-[13px] font-semibold">Vibe Product Engineering</span>
+              <span className="text-[13px] font-semibold">Engineers Design Now, Designers Code Now, Good Luck</span>
               <span className="hidden text-xs text-[#8A8A8A] sm:inline">
                 {EVENT} · {TALK_MINUTES} min
               </span>

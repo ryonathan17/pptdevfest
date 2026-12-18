@@ -83,11 +83,11 @@ const pantunNotes = pantun.map(([name, line]) => `${name}: ${line}`)
 const baseSlides: Slide[] = [
   {
     id: "cover",
-    title: "Vibe Product Engineering",
+    title: "Engineers Design Now, Designers Code Now, Good Luck",
     kind: "canvas",
     speaker: "Ryo + Esa",
     chapter: "Opening",
-    note: "- Hi everyone! We are Ryo and Esa.\n- Look at the title. It is in two places: Ryo’s design file and Esa’s editor.\n- The name comes from “vibe coding” by Andrej Karpathy, Feb 2025: say what you want, AI builds it, you check the result.\n- We tried it on the whole product. Not only code, design too.\n- Disclaimer: this is our experiment, not a prediction.",
+    note: "- Hi everyone! We are Ryo and Esa.\n- Look at the title. It is in two places: Ryo’s design file and Esa’s editor.\n- Engineers design now. Designers code now. Good luck. [pause for the laugh]\n- It started with “vibe coding” by Andrej Karpathy, Feb 2025: say what you want, AI builds it, you check the result.\n- We tried it on the whole product. Not only code, design too.\n- Disclaimer: this is our experiment, not a prediction.",
   },
   {
     id: "hi-ryo",
@@ -152,7 +152,7 @@ const baseSlides: Slide[] = [
     kind: "canvas",
     speaker: "Ryo",
     chapter: "Designer POV",
-    note: "- [the design comes first] This is my home screen. Something feels off: the cards are too far apart, and too tight inside. [point at the red lines: 48 and 12]\n- So the prompt: context first (the design file, the brand guide, notes from user interviews), then exact words: the gap is too far, make it 16px, padding 24px, keep the total balance as the hero.\n- [the result comes in] Exact words, exact result. Those words come from design knowledge. AI follows them, it doesn’t invent them.\n- If building a product is this easy, where is the designer’s advantage?",
+    note: "- [the design comes first] This is the home screen of the app I built, Tabungan. In this version the balance sits too high: 20 points under the header, and almost 400 empty points below it. [point at the red lines]\n- So the prompt: context first (the design file, the brand guide, notes from user interviews), then exact words: center it in the free space, same gap above and below, keep it the hero.\n- [the result comes in] That is the real screen I shipped: 201 above, 200 below. Exact words, exact result. Those words come from design knowledge.\n- If building a product is this easy, where is the designer’s advantage?",
   },
   {
     id: "starting-advantage",
@@ -757,6 +757,12 @@ const LOGOS = import.meta.glob("/src/imports/logos/*.{svg,webp,png,jpg}", {
   query: "?url",
   import: "default",
 }) as Record<string, string>
+/** Ryo's real Tabungan home screen (from his repo), and a copy with the balance pushed up for "before". */
+const PROMPT_SHOTS = import.meta.glob("/src/imports/prompt/*.{jpg,jpeg,webp,png}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+}) as Record<string, string>
 const PEOPLE = import.meta.glob("/src/imports/people/*.{jpg,jpeg,webp,png}", {
   eager: true,
   query: "?url",
@@ -874,14 +880,16 @@ function SlideContent({
           <Frame name="Cover" x={6} y={8.5} w={56} h={37}>
             <div className="flex h-full flex-col justify-between p-[3.6cqw]">
               <div>
-                <Selected size="1075 × 246">
-                  <Display size={6.4} className="leading-[0.96]">
-                    Vibe Product
+                <Selected size="1075 × 362">
+                  <Display size={4.3} className="leading-[1.02]">
+                    Engineers Design Now,
                     <br />
-                    Engineering
+                    Designers Code Now,
+                    <br />
+                    Good Luck
                   </Display>
                 </Selected>
-                <Text size={1.65} className="mt-[2.8cqw] text-[#6B6B6B]">
+                <Text size={1.65} className="mt-[2.2cqw] text-[#6B6B6B]">
                   Somehow, we’re doing each other’s jobs.
                 </Text>
               </div>
@@ -895,15 +903,19 @@ function SlideContent({
               </div>
             </div>
           </Frame>
-          <Window dark title="esa@macbook: ~/talk — nvim cover.tsx" x={55} y={28} w={39} h={17} style={{ background: NV.bg }}>
+          <Window dark title="esa@macbook: ~/talk — nvim cover.tsx" x={55} y={24} w={39} h={21.5} style={{ background: NV.bg }}>
             <div className="pt-[1.1cqw]">
               <NvimBuffer
                 size={1.2}
-                current={2}
+                current={3}
                 filler={false}
                 lines={[
                   "<Talk",
-                  '  title="Vibe Product Engineering"',
+                  "  title={[",
+                  '    "Engineers Design Now,",',
+                  '    "Designers Code Now,",',
+                  '    "Good Luck",',
+                  "  ]}",
                   '  speakers={["Ryo", "Esa"]}',
                   '  at="DevFest Bandung 2026"',
                   "/>",
@@ -917,7 +929,7 @@ function SlideContent({
                 <svg viewBox="0 0 12 12" className="size-[0.85cqw]" aria-hidden="true">
                   <path d="M2 2h8v6H6L3.5 10.5V8H2Z" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
                 </svg>
-                Annotation · “Vibe”
+                Annotation · “Design Now, Code Now”
               </p>
               <p className="mt-[0.6cqw] text-[1.15cqw] leading-[1.4] text-[#141414]">
                 From <span className="font-semibold">vibe coding</span> (Karpathy, 2025): describe what you want, let AI build it, judge what comes back.
@@ -1900,26 +1912,26 @@ function SlideContent({
 
 /* ----------------------------------------------------------- slide helpers */
 
-/** Slide "A designer’s prompt.": the design first (gap too far), then the prompt, then the result. */
+/** Slide "A designer’s prompt.": Ryo's real app first (balance too high), then the prompt, then the screen he shipped. */
 function DesignerPrompt({ preview }: { preview: boolean }) {
   const pop = (delay: number) => (preview ? {} : { className: "build-pop", style: { animationDelay: `${delay}ms` } })
   const files: [string, string, string][] = [
-    ["FIG", "home-v4.fig", "#A259FF"],
+    ["FIG", "tabungan-home.fig", "#A259FF"],
     ["PDF", "brand-guide.pdf", "#F24822"],
     ["MD", "user-interviews.md", "#6B6B6B"],
   ]
   const arrow = (x: number) => (
-    <span className="absolute font-sans text-[2cqw] text-[#B5B5B5]" style={{ left: cq(x), top: cq(24.6) }}>
+    <span className="absolute font-sans text-[2cqw] text-[#B5B5B5]" style={{ left: cq(x), top: cq(25.6) }}>
       →
     </span>
   )
   return (
     <Canvas page="Designer POV · Ryo" zoom={false}>
-      <Frame name="Home — v4" x={4.5} y={9} w={21} h={35}>
-        <HomeMock loose />
+      <Frame name="Tabungan · Home — before" x={4.5} y={7} w={19.6} h={42.6}>
+        <Shot name="home-before" gaps={[[11.75, 14.04, "20", 66], [28.87, 72.5, "381"]]} />
       </Frame>
-      {arrow(26.4)}
-      <div className="absolute" style={{ left: cq(30), top: cq(12.4), width: cq(40) }}>
+      {arrow(25.4)}
+      <div className="absolute" style={{ left: cq(29.6), top: cq(11.4), width: cq(41) }}>
         <div {...pop(450)}>
           <div className="rounded-[1cqw] bg-white p-[1.4cqw] font-sans text-[#141414] shadow-[0_1cqw_2.6cqw_rgba(0,0,0,0.14),0_0_0_0.06cqw_rgba(0,0,0,0.08)]">
             <p className="text-[0.78cqw] font-semibold uppercase tracking-[0.08em] text-[#8A8A8A]">Context</p>
@@ -1937,9 +1949,9 @@ function DesignerPrompt({ preview }: { preview: boolean }) {
               ))}
             </div>
             <p className="mt-[1.2cqw] text-[0.78cqw] font-semibold uppercase tracking-[0.08em] text-[#8A8A8A]">Prompt</p>
-            <p className="mt-[0.4cqw] text-[1.55cqw] leading-[1.4]">
-              The gap between the cards is too far. Make it <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">16px</span>,
-              padding <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">24px</span>. Keep the total balance as the hero.
+            <p className="mt-[0.4cqw] text-[1.5cqw] leading-[1.4]">
+              The balance sits too high, and the gap under it is way too far. Center it in the free space:{" "}
+              <span className="rounded-[0.2cqw] bg-[#FDE7F2] px-[0.2cqw]">same gap above and below</span>. Keep it the hero.
             </p>
             <div className="mt-[1.2cqw] flex items-center justify-between">
               <span className="rounded-full border-[0.08cqw] border-[#DADADA] px-[0.8cqw] py-[0.3cqw] text-[0.8cqw] text-[#6B6B6B]">+ Add context</span>
@@ -1952,10 +1964,10 @@ function DesignerPrompt({ preview }: { preview: boolean }) {
           </div>
         </div>
       </div>
-      {arrow(71.6)}
+      {arrow(72.4)}
       <div {...pop(1250)}>
-        <Frame name="Home — v5" x={75} y={9} w={21} h={35} selected size="gap 16 · padding 24">
-          <HomeMock />
+        <Frame name="Tabungan · Home — shipped" x={75.9} y={7} w={19.6} h={42.6} selected>
+          <Shot name="home-after" gaps={[[11.75, 34.78, "201"], [49.62, 72.5, "200"]]} />
         </Frame>
       </div>
       <div className={preview ? "" : "build-pop-late"} style={preview ? undefined : { animationDelay: "1900ms" }}>
@@ -1965,55 +1977,25 @@ function DesignerPrompt({ preview }: { preview: boolean }) {
   )
 }
 
-/** Ryo's money app home, loose (gap 48, padding 12, with redlines) or fixed (gap 16, padding 24). */
-function HomeMock({ loose = false }: { loose?: boolean }) {
-  const gap = loose ? 4.4 : 1.5
-  const pad = loose ? 0.75 : 1.5
-  const red = (label: string) => (
-    <span className="absolute z-10 rounded-[0.25cqw] px-[0.4cqw] font-sans text-[0.85cqw] font-semibold leading-[1.5] text-white" style={{ background: C.measure }}>
-      {label}
-    </span>
-  )
-  const card = "rounded-[0.8cqw] bg-white"
+/** One of Ryo's real screens with red spacing lines: [top %, bottom %, label in points, x % (default 50)]. */
+function Shot({ name, gaps }: { name: string; gaps: [number, number, string, number?][] }) {
+  const src = asset(PROMPT_SHOTS, name)
   return (
-    <div className="flex h-full flex-col bg-[#F6F5F1] px-[1.3cqw] pt-[1.6cqw] font-sans text-[#141414]">
-      <p className="text-[0.75cqw] text-[#8A8A8A]">Senin, 14 Desember</p>
-      <p className="text-[1.25cqw] font-semibold tracking-[-0.01em]">Pagi, Ryo &amp; Listi 👋</p>
-      <div className={`${card} mt-[1.2cqw] text-center`} style={{ padding: cq(pad + 0.5) }}>
-        <p className="text-[0.8cqw] text-[#7A7A7A]">Total uang berdua</p>
-        <p className="mt-[0.25cqw] whitespace-nowrap font-semibold leading-none tracking-[-0.03em]">
-          <span className="align-top text-[0.95cqw] text-[#8A8A8A]">Rp </span>
-          <span className="text-[2.4cqw]">48.750.000</span>
-        </p>
-      </div>
-      <div className="relative shrink-0" style={{ height: cq(gap) }}>
-        {loose && (
-          <>
-            <span className="absolute left-1/2 top-0 h-full w-[0.12cqw] -translate-x-1/2" style={{ background: C.measure }} />
-            <span className="absolute left-1/2 top-0 h-[0.12cqw] w-[1.1cqw] -translate-x-1/2" style={{ background: C.measure }} />
-            <span className="absolute bottom-0 left-1/2 h-[0.12cqw] w-[1.1cqw] -translate-x-1/2" style={{ background: C.measure }} />
-            <span className="absolute left-[56%] top-1/2 -translate-y-1/2">{red("48")}</span>
-          </>
-        )}
-      </div>
-      <div className={`${card} relative`} style={{ padding: cq(pad) }}>
-        {loose && (
-          <>
-            <span className="absolute left-0 top-1/2 h-[0.12cqw] -translate-y-1/2" style={{ width: cq(pad), background: C.measure }} />
-            <span className="absolute -top-[1.5cqw] left-0">{red("12")}</span>
-          </>
-        )}
-        <p className="text-[0.75cqw] text-[#8A8A8A]">🏝️ Tabungan · Bali, Jun 2027</p>
-        <p className="text-[1cqw] font-semibold">Kurang Rp 6.400.000</p>
-        <div className="mt-[0.4cqw] h-[0.32cqw] rounded-full bg-[#ECEAE5]">
-          <div className="h-full w-[68%] rounded-full bg-[#1F6B4F]" />
-        </div>
-      </div>
-      <div className="shrink-0" style={{ height: cq(gap) }} />
-      <div className={card} style={{ padding: cq(pad) }}>
-        <p className="text-[0.75cqw] text-[#8A8A8A]">Bulan ini</p>
-        <p className="text-[1cqw] font-semibold">Keluar Rp 4.120.000</p>
-      </div>
+    <div className="relative h-full w-full bg-[#F7F6F2]">
+      {src && <img src={src} alt="" className="absolute inset-0 h-full w-full object-cover" />}
+      {gaps.map(([top, bottom, label, x = 50]) => (
+        <span key={label} className="absolute z-10" style={{ left: `${x}%`, top: `${top}%`, height: `${bottom - top}%` }}>
+          <span className="absolute left-0 top-0 h-full w-[0.12cqw] -translate-x-1/2" style={{ background: C.measure }} />
+          <span className="absolute left-0 top-0 h-[0.12cqw] w-[1.1cqw] -translate-x-1/2" style={{ background: C.measure }} />
+          <span className="absolute bottom-0 left-0 h-[0.12cqw] w-[1.1cqw] -translate-x-1/2" style={{ background: C.measure }} />
+          <span
+            className="absolute left-[0.7cqw] top-1/2 -translate-y-1/2 rounded-[0.25cqw] px-[0.4cqw] font-sans text-[0.85cqw] font-semibold leading-[1.5] text-white"
+            style={{ background: C.measure }}
+          >
+            {label}
+          </span>
+        </span>
+      ))}
     </div>
   )
 }
