@@ -26,6 +26,7 @@ import { DurableObject } from "cloudflare:workers";
 
 const ORIGINS = [
   "https://vibe-product-engineering.thingsbyryoo.workers.dev",
+  "https://pptdevfest.ryoodesign.com",
   "http://localhost:4173",
   "http://localhost:5173",
   "http://localhost:8443",
@@ -190,7 +191,7 @@ const BUMP =
 
 const HUB_NAME = "deck";
 
-const DECK_URL = "https://vibe-product-engineering.thingsbyryoo.workers.dev";
+const DECK_URL = "https://pptdevfest.ryoodesign.com";
 // Recipients come from the NOTIFY_TO variable (JSON: {"Name": "email"}), set on the Worker, not in the repo.
 const DEFAULT_RECIPIENTS = {};
 const DEFAULT_FROM = "deck@viref.space";
