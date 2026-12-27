@@ -24,6 +24,10 @@ import Presenter from "./Presenter"
 import { CanvasOverlay, CanvasPanel, leaveCanvas } from "./CanvasEditor"
 import { CANVAS_LOCAL } from "./canvas"
 import { useDeck } from "./sync"
+import { VIEW_ONLY } from "./access"
+import { refreshOverrides } from "./overrides"
+import { refreshSlides } from "./edits"
+import { refreshCanvas } from "./canvas"
 
 const isPresenter =
   typeof window !== "undefined" &&
@@ -93,8 +97,24 @@ function Deck() {
   const slideRef = useRef<HTMLDivElement>(null)
   const slideEl = useCallback(() => slideRef.current, [])
   const shell = useSlideComments(index, go, slideEl)
-  const review = useReview(!inArtifact, fullscreen)
+  const review = useReview(!inArtifact && !VIEW_ONLY, fullscreen)
   const newerBuild = useNewerBuild()
+  // View-only has no review connection, so it catches up on notes, added slides and canvas edits itself.
+  useEffect(() => {
+    if (!VIEW_ONLY) return
+    const refresh = () => {
+      if (document.visibilityState !== "visible") return
+      void refreshOverrides()
+      void refreshSlides()
+      void refreshCanvas()
+    }
+    const timer = window.setInterval(refresh, 30_000)
+    document.addEventListener("visibilitychange", refresh)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener("visibilitychange", refresh)
+    }
+  }, [])
   const offline = useOfflineStatus()
   const [draft, setDraft] = useState<Draft>(null)
   const [activeThread, setActiveThread] = useState<string | null>(null)
@@ -547,7 +567,7 @@ function Deck() {
               <Icon name="right" />
             </span>
           </button>
-          {index === outputsIndex() && !fullscreen && (
+          {index === outputsIndex() && !fullscreen && !VIEW_ONLY && (
             <div className="absolute left-[15%] right-[4%] top-[3.5%] z-30 flex justify-between">
               {["Ryo", "Esa"].map((name, position) => (
                 <div key={name} className="flex items-center gap-1">
@@ -903,7 +923,7 @@ function Deck() {
                     ["Previous slide", "← / Backspace / Page Up"],
                     ["Fullscreen", "F · Esc to exit"],
                     ["Presenter view (new window)", "P"],
-                    ["Comments (click the slide to pin one)", "C"],
+                    ...(VIEW_ONLY ? [] : [["Comments (click the slide to pin one)", "C"]]),
                     ["All slides", "G"],
                     ["Speaker notes (this window)", "N"],
                     ["Timing estimate", "T"],
@@ -924,8 +944,8 @@ function Deck() {
                     On stage: press P to open the presenter view on your
                     laptop screen, then drag this window to the projector and
                     press F. Both windows stay on the same slide, and either
-                    one can drive. Screenshots added on slide {outputsIndex() + 1} are
-                    saved in this browser and survive a reload.
+                    one can drive.
+                    {!VIEW_ONLY && ` Screenshots added on slide ${outputsIndex() + 1} are saved in this browser and survive a reload.`}
                   </p>
                 </div>
               )}

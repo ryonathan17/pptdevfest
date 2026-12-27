@@ -17,6 +17,7 @@ import { refreshCanvas } from "./canvas"
 import { useOutputs } from "./outputs"
 import { useDeck } from "./sync"
 import { refreshOverrides } from "./overrides"
+import { VIEW_ONLY } from "./access"
 
 const clock = (ms: number) => {
   const total = Math.floor(Math.abs(ms) / 1000)
@@ -270,7 +271,7 @@ export default function Presenter() {
             <p className="mb-2 text-xs text-[#8A8A8A]">Notes</p>
             <NotesBlock
               slide={slide}
-              editable
+              editable={!VIEW_ONLY}
               className="text-[clamp(16px,1.45vw,22px)] leading-relaxed text-[#DCDCDC]"
             />
           </div>
